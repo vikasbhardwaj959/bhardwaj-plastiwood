@@ -26,7 +26,12 @@ import {
   Ruler,
   Layers,
   Award,
+  Calculator,
 } from 'lucide-react';
+import { CATALOG_IMAGES } from './data/images.js';
+import { PRODUCTS as PRODUCTS_DATA } from './data/products.js';
+import Preloader from './components/Preloader.jsx';
+import BeforeAfterSlider from './components/BeforeAfterSlider.jsx';
 
 type ProductCategory = 'uPVC' | 'WPC' | 'PVC';
 
@@ -38,6 +43,7 @@ interface ProductSpec {
 interface ProductItem {
   id: string;
   name: string;
+  menuLabel?: string;
   category: ProductCategory;
   division: string;
   thickness: string;
@@ -63,7 +69,8 @@ interface ProductItem {
     | 'pvc-sheet'
     | 'moulded-pvc-door'
     | 'prelam-pvc-door'
-    | 'pvc-kitchen';
+    | 'pvc-kitchen'
+    | 'louver-panel';
 }
 
 interface HeroSlide {
@@ -266,8 +273,8 @@ const HERO_SLIDES: HeroSlide[] = [
     subtitle:
       '100% waterproof, termite-proof, and fire-retardant wood substitutes engineered for Delhi homes, builders, and institutional tenders.',
     highlights: ['24mm – 35mm Doors', 'Zero Warping', '100% Termite Proof'],
-    image: '/src/assets/images/hero_wpc_showroom_v2_1798133150048.jpg',
-    imageAlt: 'Sunlit modern gallery corridor featuring Burma teak WPC flush doors and crisp solid frames',
+    image: CATALOG_IMAGES.hero.wpcDoors,
+    imageAlt: 'Exterior architectural facade clad with warm WPC louvers and doors',
     primaryFilter: 'WPC',
     primaryLabel: 'Explore WPC Range',
   },
@@ -278,8 +285,8 @@ const HERO_SLIDES: HeroSlide[] = [
     subtitle:
       'Lead-free, UV-stabilized multi-chamber profiles featuring multi-point locking, EPDM weather seals, and smooth stainless roller tracks.',
     highlights: ['2, 2.5 & 3 Track', 'Sound Insulation', 'Weather Sealed'],
-    image: '/src/assets/images/hero_upvc_terrace_v2_1798133150026.jpg',
-    imageAlt: 'Modern sunlit lounge with crisp white uPVC three-track sliding glass doors opening onto a terrace',
+    image: CATALOG_IMAGES.hero.upvcWindows,
+    imageAlt: 'Two-track uPVC sliding glass doors with wide weather-sealed frames',
     primaryFilter: 'uPVC',
     primaryLabel: 'Explore uPVC Range',
   },
@@ -290,434 +297,196 @@ const HERO_SLIDES: HeroSlide[] = [
     subtitle:
       'Moisture-resistant WPC and PVC cabinetry in Ivory, Walnut, Teak, and Golden Pine finishes built for decades of zero-rot use.',
     highlights: ['18mm – 20mm Carcass', '4mm – 5mm Panels', 'Zero Maintenance'],
-    image: '/src/assets/images/hero_kitchen_boards_v2_1798133150904.jpg',
-    imageAlt: 'L-shaped waterproof modular kitchen in silky ivory white and warm walnut prelam WPC cabinetry',
+    image: CATALOG_IMAGES.hero.modularInteriors,
+    imageAlt: 'Waterproof modular kitchen built with Bhardwaj Plastiwood boards and panels',
     primaryFilter: 'PVC',
     primaryLabel: 'Explore PVC Range',
   },
 ];
 
-const PRODUCTS: ProductItem[] = [
-  // uPVC RANGE (5)
-  {
-    id: 'upvc-casement-window',
-    name: 'uPVC Casement Window',
-    category: 'uPVC',
-    division: 'Bhardwaj uPVC',
-    thickness: '60mm – 70mm Series',
-    shortDesc: 'Hinged outward/inward opening with multi-point locking and EPDM weather seals.',
-    description:
-      'Precision-engineered hinged uPVC casement windows built with galvanized steel reinforcement and airtight EPDM gaskets for superior dust, rain, and acoustic isolation across extreme North Indian seasons.',
-    features: [
-      'Multi-point espagnolette locking',
-      'Fusion-welded mitered corners',
-      'Supports 5mm–24mm DGU glass',
-      'Friction stays for controlled opening',
-    ],
-    applications: ['Bedrooms & Living Rooms', 'High-rise Apartments', 'Hospitals & Offices', 'Noise-prone Roadsides'],
-    finishes: ['Signal White', 'Golden Oak', 'Walnut Laminated', 'Anthracite Grey'],
-    specs: [
-      { label: 'Frame Depth', value: '60mm / 70mm' },
-      { label: 'Glazing Option', value: '5mm Single – 24mm DGU' },
-      { label: 'Reinforcement', value: '1.2mm – 1.5mm GI Steel' },
-      { label: 'Weather Sealing', value: 'Dual EPDM Gaskets' },
-      { label: 'Profile Grade', value: 'UV-Stabilized, Lead-Free' },
-    ],
-    diagramType: 'casement-window',
-  },
-  {
-    id: 'upvc-sliding-window',
-    name: 'uPVC Sliding Window (2, 2.5 & 3 Track)',
-    category: 'uPVC',
-    division: 'Bhardwaj uPVC',
-    thickness: '2 / 2.5 / 3 Track',
-    shortDesc: 'Smooth parallel rollers with integrated mosquito mesh track option.',
-    description:
-      'Space-saving horizontal sliding windows available in 2-track, 2.5-track (with mosquito mesh), and 3-track configurations. Fitted with heavy-duty nylon/SS rollers and built-in monsoon water drainage slots.',
-    features: [
-      'Dedicated SS mosquito mesh track option',
-      'Concealed drainage slots for heavy rain',
-      'High-load sealed bearing rollers',
-      'Wool-pile dust barrier interlocks',
-    ],
-    applications: ['Residential Balconies', 'Kitchens & Utility Areas', 'Commercial Towers', 'Institutional Quarters'],
-    finishes: ['Signal White', 'Teak Wood Laminate', 'Dark Mahogany', 'Matte Grey'],
-    specs: [
-      { label: 'Track Systems', value: '2 Track, 2.5 Track, 3 Track' },
-      { label: 'Frame Width', value: '62mm – 112mm' },
-      { label: 'Glass Thickness', value: '5mm – 18mm Toughened/DGU' },
-      { label: 'Locking Hardware', value: 'Crescent / Multi-point Touch' },
-      { label: 'Mesh Compatibility', value: 'SS 304 / Fiber Pleated' },
-    ],
-    diagramType: 'sliding-window',
-  },
-  {
-    id: 'upvc-casement-door',
-    name: 'uPVC Casement Door',
-    category: 'uPVC',
-    division: 'Bhardwaj uPVC',
-    thickness: '60mm – 80mm Heavy',
-    shortDesc: 'Heavy-duty hinged balcony & terrace door with high acoustic insulation.',
-    description:
-      'Constructed with wider reinforced sash profiles and 3D adjustable butt hinges, our uPVC casement doors seal cleanly against Delhi dust storms, monsoon seepage, and outdoor traffic noise.',
-    features: [
-      '3D adjustable heavy-duty hinges',
-      'Multi-point cylinder lock system',
-      'Low aluminum threshold option',
-      'High structural wind-load resistance',
-    ],
-    applications: ['Balcony Access', 'Terrace & Garden Doors', 'Executive Cabins', 'Washroom Partitions'],
-    finishes: ['Signal White', 'Golden Oak', 'Dark Walnut', 'Charcoal Grey'],
-    specs: [
-      { label: 'Sash Section', value: '88mm – 106mm Heavy Duty' },
-      { label: 'Hinge Load', value: 'Up to 120 kg per leaf' },
-      { label: 'Reinforcement', value: '1.5mm – 2.0mm GI Steel' },
-      { label: 'Glass Compatibility', value: 'Toughened / Laminated / DGU' },
-      { label: 'Acoustic Reduction', value: 'Up to 35 – 38 dB' },
-    ],
-    diagramType: 'casement-door',
-  },
-  {
-    id: 'upvc-sliding-door',
-    name: 'uPVC Two-Track Sliding Door',
-    category: 'uPVC',
-    division: 'Bhardwaj uPVC',
-    thickness: '80mm – 102mm Frame',
-    shortDesc: 'Wide balcony & patio openings engineered for toughened safety glass.',
-    description:
-      'Wide-span two-track sliding door systems crafted for uninterrupted natural daylight and effortless gliding of tall toughened glass panels across balconies, verandas, and modern showrooms.',
-    features: [
-      'Twin tandem roller carriages for large panels',
-      'Anti-lift security blocks on track',
-      'Compatible with toughened & DGU glazing',
-      'Zero painting or rusting required',
-    ],
-    applications: ['Wide Balconies & Patios', 'Living Room Decks', 'Hotel Suites', 'Showroom Frontages'],
-    finishes: ['Signal White', 'Walnut Foil', 'Oak Foil', 'Slate Grey'],
-    specs: [
-      { label: 'Track Depth', value: '80mm / 92mm / 102mm' },
-      { label: 'Max Leaf Height', value: 'Up to 2400mm – 2600mm' },
-      { label: 'Roller Capacity', value: 'Up to 150 kg per sash' },
-      { label: 'Glazing Spec', value: '6mm – 24mm Toughened / DGU' },
-      { label: 'Threshold', value: 'Integrated Rain Drain Rail' },
-    ],
-    diagramType: 'sliding-door',
-  },
-  {
-    id: 'upvc-profiles',
-    name: 'uPVC Profiles',
-    category: 'uPVC',
-    division: 'Bhardwaj uPVC',
-    thickness: '2.2mm – 2.8mm Wall',
-    shortDesc: 'UV-stabilized, lead-free, zero-maintenance multi-chamber window profiles.',
-    description:
-      'Extruded multi-chamber architectural uPVC profiles stabilized with Titanium Dioxide (TiO₂) to resist yellowing, cracking, and UV degradation under harsh tropical sunlight. Supplied for fabricators and bulk tenders.',
-    features: [
-      'Lead-free Ca-Zn stabilized formulation',
-      'Multi-chamber thermal barrier geometry',
-      'High corner weld strength',
-      'Full compatibility with GI steel channels',
-    ],
-    applications: ['Window Fabrication Units', 'Builders & Developers', 'CPWD / PWD / MES Tenders', 'Retrofit Replacements'],
-    finishes: ['Extruded White', 'Renolit Wood Laminate', 'Dual-Color Coated'],
-    specs: [
-      { label: 'Outer Wall Thickness', value: '2.2mm – 2.8mm' },
-      { label: 'Chambers', value: '3 to 5 Chamber Geometry' },
-      { label: 'UV Stabilizer', value: 'High TiO₂ Tropical Grade' },
-      { label: 'Standard Length', value: '5.8m / 6.0m Bars' },
-      { label: 'Flame Property', value: 'Self-Extinguishing' },
-    ],
-    diagramType: 'upvc-profile',
-  },
+const PRODUCTS: ProductItem[] = PRODUCTS_DATA as ProductItem[];
 
-  // WPC RANGE (6)
-  {
-    id: 'wpc-door-frame',
-    name: 'WPC Door Frame (Chaukhat)',
-    category: 'WPC',
-    division: 'Bhardwaj WPC',
-    thickness: '3×2" to 6×2.5"',
-    shortDesc: 'High screw-holding capacity, zero warping, 100% termite & borer proof.',
-    description:
-      'Direct replacement for teak and salwood chaukhat frames. Solid high-density WPC extrusion eliminates damp-wall rotting, plaster cracks, seasonal jamming, and termite infestation permanently.',
-    features: [
-      '100% waterproof & rot-proof at floor level',
-      'High screw-holding for heavy doors',
-      'Zero warping, twisting, or shrinking',
-      'Ready for paint, polish, or direct lamination',
-    ],
-    applications: ['Main Entrance & Room Frames', 'Bathroom & Kitchen Doors', 'CPWD / MES / DDA Housing', 'High-humidity Basements'],
-    finishes: ['Natural Ivory', 'Teak Shade', 'Walnut Shade', 'Paintable Smooth'],
-    specs: [
-      { label: 'Standard Sections', value: '3×2", 4×2", 4×2.5", 5×2.5", 6×2.5"' },
-      { label: 'Density', value: '0.65 – 0.80 g/cm³' },
-      { label: 'Rebate Depth', value: '32mm – 38mm Standard' },
-      { label: 'Termite / Borer', value: '100% Proof' },
-      { label: 'Installation', value: 'Fasteners / Holdfast Ready' },
-    ],
-    diagramType: 'wpc-frame',
-  },
-  {
-    id: 'cnc-design-wpc-door',
-    name: 'CNC Design WPC Door',
-    category: 'WPC',
-    division: 'Bhardwaj WPC',
-    thickness: '24mm – 35mm',
-    shortDesc: 'Custom 3D routed architectural patterns on solid waterproof WPC blanks.',
-    description:
-      'Precision 3-axis CNC routed designer doors combining bespoke geometric, fluted, and traditional motifs with the structural durability and moisture immunity of solid high-density WPC.',
-    features: [
-      'Deep crisp 3D CNC carving up to 8mm',
-      'Compatible with PU paint, duco & wood stains',
-      'Zero delamination or core hollowing',
-      'Custom sizes up to 8ft × 4ft',
-    ],
-    applications: ['Main Entrance Doors', 'Master Bedroom Suites', 'Puja Room Doors', 'Boutique Interiors'],
-    finishes: ['Natural WPC Primer', 'PU Teak Finish', 'Matte Walnut', 'Duco Custom Color'],
-    specs: [
-      { label: 'Thickness Options', value: '24mm, 28mm, 30mm, 32mm, 35mm' },
-      { label: 'Density', value: '0.65 – 0.75 g/cm³' },
-      { label: 'Standard Heights', value: '78", 81", 84", 96" (Custom)' },
-      { label: 'Standard Widths', value: '27" to 42" (Custom)' },
-      { label: 'Routing Depth', value: '3mm – 8mm Precision 3D' },
-    ],
-    diagramType: 'cnc-door',
-  },
-  {
-    id: 'wpc-solid-door',
-    name: 'WPC Solid / Hot Press Door',
-    category: 'WPC',
-    division: 'Bhardwaj WPC',
-    thickness: '25mm – 35mm',
-    shortDesc: 'Solid flush and paneled doors engineered for main entrances and bathrooms.',
-    description:
-      'Heavy-duty hot-pressed solid core WPC doors delivering firm acoustic damping, uniform edge screw grip, and complete immunity against steam, water splashes, and termite attack.',
-    features: [
-      'Solid monolithic core structure',
-      'Supports mortise locks & heavy closers',
-      'Smooth surface ready for veneer or laminate',
-      'Dimensionally stable across seasons',
-    ],
-    applications: ['Main Entrances', 'Washrooms & Wet Zones', 'Hospital & School Corridors', 'Institutional Projects'],
-    finishes: ['Plain Raw', 'Teak Veneer Ready', 'Laminate Pressed', 'Membrane Finish'],
-    specs: [
-      { label: 'Thickness', value: '25mm, 28mm, 30mm, 32mm, 35mm' },
-      { label: 'Core Construction', value: '100% Solid Extruded WPC' },
-      { label: 'Water Absorption', value: '< 0.5% (24 hr soak)' },
-      { label: 'Screw Withdrawal', value: 'High-Retention Face & Edge' },
-      { label: 'Fire Rating', value: 'Fire Retardant / Self-Extinguishing' },
-    ],
-    diagramType: 'solid-door',
-  },
-  {
-    id: 'wpc-sheet-board',
-    name: 'WPC Sheet / Board',
-    category: 'WPC',
-    division: 'Bhardwaj WPC',
-    thickness: '5mm – 35mm',
-    shortDesc: 'High-density waterproof structural boards for furniture, partitions & signage.',
-    description:
-      'Eco-friendly 8×4 ft WPC foam boards manufactured as a superior alternative to marine plywood and MDF. Easy to saw, drill, screw, CNC rout, and laminate using standard carpentry tools.',
-    features: [
-      'Zero formaldehyde & lead-free chemistry',
-      'Superior nail & screw holding vs. PVC foam',
-      'No bubbling or swelling in damp rooms',
-      'Ideal substrate for acrylic, mica & PU paint',
-    ],
-    applications: ['Wardrobes & Carcasses', 'Office Partitions', 'Wall Cladding', 'Modular Furniture & Vanities'],
-    finishes: ['Matt White / Ivory', 'Wood-Tone Core', 'Prelam Smooth'],
-    specs: [
-      { label: 'Thickness Range', value: '5, 6, 8, 12, 16, 18, 20, 25, 30, 35mm' },
-      { label: 'Standard Sheet Size', value: '2440mm × 1220mm (8×4 ft)' },
-      { label: 'Density Range', value: '0.50 – 0.70 g/cm³' },
-      { label: 'Machinability', value: 'Saw, Route, Edge-Band & Glue' },
-      { label: 'Eco Benefit', value: '100% Tree-Free Composite' },
-    ],
-    diagramType: 'wpc-sheet',
-  },
-  {
-    id: 'wpc-jali-grills',
-    name: 'WPC Jali / Decorative Grills',
-    category: 'WPC',
-    division: 'Bhardwaj WPC',
-    thickness: '6mm – 12mm',
-    shortDesc: 'CNC-cut waterproof interior partitions, ceilings & building elevation grills.',
-    description:
-      'Intricate architectural jali screens precision-cut from UV-resistant WPC sheets. Designed for both sunlit exterior facades and refined indoor room dividers without rusting, rotting, or cracking.',
-    features: [
-      'Custom geometric, floral & parametric CAD patterns',
-      'Weather-safe for outdoor balcony elevations',
-      'Lightweight and fast to frame or mount',
-      'Clean burr-free routed edges',
-    ],
-    applications: ['Facade & Balcony Elevations', 'Living/Dining Partitions', 'Puja Room Backdrops', 'Staircase Railings'],
-    finishes: ['Raw Ivory (Paintable)', 'Teak Matte', 'Walnut Stain', 'Matte White Duco'],
-    specs: [
-      { label: 'Thickness', value: '6mm, 8mm, 10mm, 12mm (up to 18mm)' },
-      { label: 'Sheet Format', value: '8×4 ft & Custom Cut Panels' },
-      { label: 'Density', value: '0.60 – 0.65 g/cm³' },
-      { label: 'Weather Use', value: 'Interior & Semi-Exterior Rated' },
-      { label: 'Maintenance', value: 'Washable / Dust-Resistant' },
-    ],
-    diagramType: 'wpc-jali',
-  },
-  {
-    id: 'wpc-modular-kitchen',
-    name: 'WPC Modular Kitchen & Cupboards',
-    category: 'WPC',
-    division: 'Bhardwaj WPC',
-    thickness: '18mm – 20mm Carcass',
-    shortDesc: '100% waterproof sink-safe carcass boards built for Indian kitchens & wardrobes.',
-    description:
-      'Purpose-built WPC kitchen and wardrobe systems engineered to withstand spilled water, under-sink leaks, oil steam, and pests for decades while carrying sleek laminate, acrylic, or membrane shutters.',
-    features: [
-      'Sink-cabinet safe — zero swelling ever',
-      'Anti-bacterial & termite-immune interior',
-      'Compatible with soft-close hinges & channels',
-      'Fast modular assembly & clean finish',
-    ],
-    applications: ['Modular Kitchens', 'Bedroom Wardrobes', 'Bathroom Vanities', 'Crockery & Storage Units'],
-    finishes: ['Matte Acrylic', 'High-Gloss Laminate', 'Wood-Grain Prelam', 'PU Painted'],
-    specs: [
-      { label: 'Carcass Thickness', value: '18mm – 20mm High-Density' },
-      { label: 'Back Panel', value: '6mm / 8mm WPC Board' },
-      { label: 'Hardware Fit', value: 'Soft-Close Tandem / Auto Hinges' },
-      { label: 'Heat Resistance', value: 'Up to 70°C Continuous' },
-      { label: 'Chemical Resistance', value: 'Stain & Detergent Safe' },
-    ],
-    diagramType: 'wpc-kitchen',
-  },
+interface EstimatorOption {
+  id: string;
+  label: string;
+  unitLabel: string;
+  defaultArea: number;
+  minArea: number;
+  maxArea: number;
+  coveragePerUnit: number;
+  pieceName: string;
+  tiers: {
+    standard: { label: string; desc: string; minRate: number; maxRate: number; productId: string };
+    premium: { label: string; desc: string; minRate: number; maxRate: number; productId: string };
+    exterior: { label: string; desc: string; minRate: number; maxRate: number; productId: string };
+  };
+}
 
-  // PVC RANGE (5)
+const ESTIMATOR_OPTIONS: EstimatorOption[] = [
   {
-    id: 'pvc-wall-paneling',
-    name: 'PVC Wall Paneling & False Ceiling',
-    category: 'PVC',
-    division: 'Bhardwaj Plastiwood',
-    thickness: '4mm – 5mm',
-    shortDesc: 'Plain & prelam wood-grain finishes — lightweight plywood & damp-wall substitute.',
-    description:
-      'Interlocking tongue-and-groove PVC wall and ceiling panels ideal for masking damp walls, uneven plaster, and seepage quickly without wet cement work, repainting, or plaster dust.',
-    features: [
-      'Hides dampness, cracks & peeling paint',
-      'Fast dry installation with hidden clips',
-      'Washable wood-grain & marble surfaces',
-      'Integrated lighting & recessed ceiling ready',
-    ],
-    applications: ['Damp Interior Walls', 'Living Room False Ceilings', 'Showrooms & Offices', 'Institutional Corridors'],
-    finishes: ['Teak Wood Grain', 'Walnut Fluted', 'Stone Marble', 'Pure Matte White'],
-    specs: [
-      { label: 'Thickness', value: '4mm – 5mm (Solid/Hollow Core)' },
-      { label: 'Panel Width', value: '250mm / 300mm / 4×8 ft Sheet' },
-      { label: 'Standard Length', value: '8 ft, 9.5 ft, 10 ft' },
-      { label: 'Joint System', value: 'Seamless Tongue & Groove' },
-      { label: 'Fire Behavior', value: 'Flame Retardant' },
-    ],
-    diagramType: 'pvc-wall-panel',
+    id: 'wall-louvers',
+    label: 'WPC/PVC Wall Louvers',
+    unitLabel: 'Wall Area (sq. ft.)',
+    defaultArea: 150,
+    minArea: 20,
+    maxArea: 2500,
+    coveragePerUnit: 5,
+    pieceName: 'fluted panels',
+    tiers: {
+      standard: {
+        label: 'PVC Charcoal Louvers',
+        desc: 'Lightweight indoor fluted panels',
+        minRate: 115,
+        maxRate: 155,
+        productId: 'pvc-charcoal-louvers',
+      },
+      premium: {
+        label: 'WPC Fluted Louvers',
+        desc: 'Acoustic-friendly living & TV walls',
+        minRate: 165,
+        maxRate: 235,
+        productId: 'wpc-fluted-wall-louvers',
+      },
+      exterior: {
+        label: 'Exterior WPC Louvers',
+        desc: 'UV-resistant facade & balcony cladding',
+        minRate: 265,
+        maxRate: 360,
+        productId: 'exterior-wpc-louvers',
+      },
+    },
   },
   {
-    id: 'pvc-sheet-board',
-    name: 'PVC Sheet (Plain, Printed, Prelam & Embossed)',
-    category: 'PVC',
-    division: 'Bhardwaj Plastiwood',
-    thickness: '5mm – 35mm',
-    shortDesc: 'Versatile moisture-proof interior boards in plain, printed & embossed textures.',
-    description:
-      'A comprehensive range of rigid PVC sheets suited for furniture boxing, decorative wall cladding, signage, and industrial partition work with consistent thickness tolerance.',
-    features: [
-      'Available in Plain, Printed, Prelam & Embossed',
-      'Scratch & stain-resistant surface layer',
-      '100% washable & rust-free',
-      'Uniform calibration across full sheet',
-    ],
-    applications: ['Interior Partitioning', 'Furniture Backing & Shutters', 'Retail Displays', 'Bathroom Ceilings'],
-    finishes: ['Plain Solid', 'Digital Printed', 'Prelam Wood Grain', 'Textured Embossed'],
-    specs: [
-      { label: 'Thickness Range', value: '5mm – 35mm' },
-      { label: 'Sheet Dimensions', value: '8×4 ft (2440 × 1220 mm)' },
-      { label: 'Surface Options', value: 'Matte, Gloss, Wood, Embossed' },
-      { label: 'Waterproofing', value: '100% Moisture Impervious' },
-      { label: 'Lead Content', value: 'Lead-Free Formulation' },
-    ],
-    diagramType: 'pvc-sheet',
+    id: 'pvc-wall-panel',
+    label: 'PVC Wall Paneling & Ceiling',
+    unitLabel: 'Surface Area (sq. ft.)',
+    defaultArea: 200,
+    minArea: 40,
+    maxArea: 3000,
+    coveragePerUnit: 8,
+    pieceName: 'T&G panels',
+    tiers: {
+      standard: {
+        label: 'Plain Solid 4mm',
+        desc: 'Damp-wall & utility coverage',
+        minRate: 48,
+        maxRate: 65,
+        productId: 'pvc-wall-paneling',
+      },
+      premium: {
+        label: 'Prelam Wood-Grain 5mm',
+        desc: 'Living room & office interiors',
+        minRate: 68,
+        maxRate: 92,
+        productId: 'pvc-wall-paneling',
+      },
+      exterior: {
+        label: 'Heavy Ceiling Grade',
+        desc: 'Semi-outdoor covered soffits',
+        minRate: 85,
+        maxRate: 115,
+        productId: 'pvc-wall-paneling',
+      },
+    },
   },
   {
-    id: 'moulded-pvc-door',
-    name: 'Moulded & Solid Panel PVC Doors',
-    category: 'PVC',
-    division: 'Bhardwaj Plastiwood',
-    thickness: '25mm – 30mm',
-    shortDesc: 'Lightweight, economical moisture-proof doors for washrooms & utility spaces.',
-    description:
-      'Precision-moulded panel PVC doors engineered specifically for high-moisture zones such as bathrooms, toilets, balconies, and staff quarters where wooden doors swell or delaminate.',
-    features: [
-      'Completely immune to water splashes & soap',
-      'Lightweight — minimal stress on hinges',
-      'Factory-finished classic panel relief',
-      'Low lifetime maintenance & easy wipe-down',
-    ],
-    applications: ['Bathrooms & Toilets', 'Utility & Laundry Rooms', 'Rental Housing Units', 'Budget Institutional Supply'],
-    finishes: ['Ivory Cream', 'Light Oak', 'Medium Teak', 'Dark Brown'],
-    specs: [
-      { label: 'Door Thickness', value: '25mm – 30mm' },
-      { label: 'Standard Sizes', value: '75"×27", 78"×30", 81"×30"' },
-      { label: 'Panel Style', value: '2-Panel / 4-Panel / 6-Panel' },
-      { label: 'Moisture Rating', value: '100% Wet-Zone Rated' },
-      { label: 'Maintenance', value: 'Zero Painting Required' },
-    ],
-    diagramType: 'moulded-pvc-door',
+    id: 'wpc-sheet',
+    label: 'WPC Sheet / Board (8×4 ft)',
+    unitLabel: 'Board Area (sq. ft.)',
+    defaultArea: 160,
+    minArea: 32,
+    maxArea: 3200,
+    coveragePerUnit: 32,
+    pieceName: '8×4 ft sheets',
+    tiers: {
+      standard: {
+        label: '6mm – 12mm Sheet',
+        desc: 'Partitions, panelling & jali base',
+        minRate: 78,
+        maxRate: 135,
+        productId: 'wpc-sheet-board',
+      },
+      premium: {
+        label: '18mm Cabinet Grade',
+        desc: 'Waterproof kitchens & wardrobes',
+        minRate: 155,
+        maxRate: 210,
+        productId: 'wpc-sheet-board',
+      },
+      exterior: {
+        label: '25mm – 35mm Heavy',
+        desc: 'High-density structural joinery',
+        minRate: 230,
+        maxRate: 320,
+        productId: 'wpc-sheet-board',
+      },
+    },
   },
   {
-    id: 'prelam-pvc-door',
-    name: 'Prelam & Laminated PVC Doors',
-    category: 'PVC',
-    division: 'Bhardwaj Plastiwood',
-    thickness: '25mm – 32mm',
-    shortDesc: 'Decorative scratch-resistant wood-finish doors with factory-bonded surfaces.',
-    description:
-      'Contemporary flat and grooved PVC doors hot-laminated with realistic timber grains, delivering the warmth of natural wood with zero polishing, swelling, or termite risk.',
-    features: [
-      'Factory hot-bonded scratch-resistant film',
-      'Consistent wood-grain aesthetic across bulk orders',
-      'Moisture, fungus & termite resistant',
-      'Ready to install out of packaging',
-    ],
-    applications: ['Residential Bedrooms', 'Hotels & Hostels', 'Modern Offices', 'Multi-unit Flats'],
-    finishes: ['Burma Teak', 'Smoked Walnut', 'White Ash', 'Wenge Grain'],
-    specs: [
-      { label: 'Thickness', value: '25mm, 28mm, 30mm, 32mm' },
-      { label: 'Surface Film', value: 'UV & Scratch-Resistant Prelam' },
-      { label: 'Edge Finish', value: 'Matching ABS / PVC Edge Seal' },
-      { label: 'Cleaning', value: 'Mild Soap & Damp Cloth' },
-      { label: 'Stability', value: 'Zero Swell / Zero Crack' },
-    ],
-    diagramType: 'prelam-pvc-door',
+    id: 'wpc-frame-door',
+    label: 'WPC Door Frame & Doors',
+    unitLabel: 'Total Opening Area (sq. ft.)',
+    defaultArea: 105,
+    minArea: 18,
+    maxArea: 1500,
+    coveragePerUnit: 21,
+    pieceName: 'door sets',
+    tiers: {
+      standard: {
+        label: 'Solid WPC Door Set',
+        desc: '25mm–30mm waterproof flush door',
+        minRate: 290,
+        maxRate: 380,
+        productId: 'wpc-solid-door',
+      },
+      premium: {
+        label: 'CNC Design WPC Door',
+        desc: 'Routed panel with chaukhat',
+        minRate: 410,
+        maxRate: 540,
+        productId: 'cnc-design-wpc-door',
+      },
+      exterior: {
+        label: 'Heavy Main-Entry Set',
+        desc: 'High-density solid frame & shutter',
+        minRate: 520,
+        maxRate: 680,
+        productId: 'wpc-door-frame',
+      },
+    },
   },
   {
-    id: 'pvc-modular-kitchen',
-    name: 'PVC Modular Kitchen Cabinets',
-    category: 'PVC',
-    division: 'Bhardwaj Plastiwood',
-    thickness: '18mm – 20mm',
-    shortDesc: 'Water-resistant, easy-clean cabinetry engineered for fast, hygienic kitchens.',
-    description:
-      'Cost-effective rigid PVC cabinet systems delivering termite-free, waterproof, and stain-resistant kitchen storage tailored for modern flats, builder floors, and rental properties.',
-    features: [
-      'Spill-proof & cockroach/termite-resistant',
-      'Quick installation without carpentry mess',
-      'Oil-wipe smooth interior surfaces',
-      'Economical B2B & residential pricing',
-    ],
-    applications: ['Compact & Full Kitchens', 'Builder Floor Packages', 'Pantry & Store Rooms', 'Overhead Wall Units'],
-    finishes: ['Glossy White', 'Beige Marble', 'Teak Wood', 'Two-Tone Grey'],
-    specs: [
-      { label: 'Board Thickness', value: '18mm – 20mm Structural PVC' },
-      { label: 'Shelf Load Rating', value: 'Standard Kitchenware Grade' },
-      { label: 'Core Property', value: 'Closed-Cell Waterproof' },
-      { label: 'Hinge Compatibility', value: 'Standard Concealed Cup Hinges' },
-      { label: 'Service Life', value: 'Long-Term Zero-Rot Warranty' },
-    ],
-    diagramType: 'pvc-kitchen',
+    id: 'upvc-windows',
+    label: 'uPVC Sliding / Casement Windows',
+    unitLabel: 'Window Area (sq. ft.)',
+    defaultArea: 120,
+    minArea: 20,
+    maxArea: 2000,
+    coveragePerUnit: 24,
+    pieceName: 'approx. bays',
+    tiers: {
+      standard: {
+        label: '2-Track Sliding (White)',
+        desc: 'Single clear/tinted glass',
+        minRate: 380,
+        maxRate: 460,
+        productId: 'upvc-sliding-window',
+      },
+      premium: {
+        label: '2.5 / 3-Track + Mesh',
+        desc: 'SS mosquito mesh & toughened glass',
+        minRate: 490,
+        maxRate: 620,
+        productId: 'upvc-sliding-window',
+      },
+      exterior: {
+        label: 'Wood-Laminated DGU',
+        desc: 'Acoustic double-glazed casement',
+        minRate: 680,
+        maxRate: 860,
+        productId: 'upvc-casement-window',
+      },
+    },
   },
 ];
 
@@ -801,8 +570,8 @@ const PROJECTS: ProjectItem[] = [
     scope: '3-Storey Residence · Full Facade Package',
     description:
       'Complete exterior fenestration featuring crisp white uPVC sliding windows alongside warm teak-toned vertical WPC elevation louver screens engineered for harsh North Indian sun and rain.',
-    image: '/src/assets/images/project_villa_elevation_v2_1798133151929.jpg',
-    imageAlt: 'Modern three-storey North Delhi residence featuring white uPVC sliding windows and teak WPC louver screens',
+    image: CATALOG_IMAGES.projects.villaElevation,
+    imageAlt: 'Modern residence elevation with exterior WPC louvers and weatherproof openings',
     recommendedCategory: 'uPVC',
     recommendedProductId: 'upvc-sliding-window',
   },
@@ -815,8 +584,8 @@ const PROJECTS: ProjectItem[] = [
     scope: '18 Custom Entrance & Interior Suites',
     description:
       '32mm solid high-density fluted CNC entrance doors paired with termite-proof WPC chaukhat frames in deep walnut matte finish for monsoon-proof, crack-free door installations.',
-    image: '/src/assets/images/project_cnc_entrance_1798126620897.jpg',
-    imageAlt: 'Modern walnut-finish CNC routed WPC entrance door mounted in a solid matching chaukhat frame',
+    image: CATALOG_IMAGES.projects.cncEntrance,
+    imageAlt: 'CNC routed WPC main entrance door in a solid matching chaukhat frame',
     recommendedCategory: 'WPC',
     recommendedProductId: 'cnc-design-wpc-door',
   },
@@ -829,8 +598,8 @@ const PROJECTS: ProjectItem[] = [
     scope: '11,500 sq.ft Wall & Ceiling Cladding',
     description:
       'Dry-installation commercial fit-out combining Golden Pine and Rich Walnut prelam PVC wall panels, white modular false ceiling grids, and matching solid flush WPC doors.',
-    image: '/src/assets/images/project_office_interiors_v2_1798133151816.jpg',
-    imageAlt: 'Modern corporate suite with golden pine and walnut prelam PVC wall paneling, ceiling panels, and flush WPC door',
+    image: CATALOG_IMAGES.projects.commercialInteriors,
+    imageAlt: 'Warm fluted WPC louver interior wall paneling and commercial finishes',
     recommendedCategory: 'PVC',
     recommendedProductId: 'pvc-wall-paneling',
   },
@@ -1188,6 +957,26 @@ function ProductDiagram({
             <text x="140" y="164" textAnchor="middle" fontSize="9" fill={strokePrimary} fontFamily="IBM Plex Mono, monospace">18mm–20mm PVC CABINET</text>
           </g>
         )}
+
+        {type === 'louver-panel' && (
+          <g>
+            {/* Outer backing panel */}
+            <rect x="46" y="22" width="188" height="122" fill="#f1f5f9" stroke={strokePrimary} strokeWidth="2" />
+            {/* Vertical fluted louver slats */}
+            {Array.from({ length: 11 }).map((_, idx) => {
+              const x = 54 + idx * 16;
+              return (
+                <g key={idx}>
+                  <rect x={x} y="26" width="10" height="114" fill="#d8f3dc" stroke={strokePrimary} strokeWidth="1.5" />
+                  <line x1={x + 3} y1="27" x2={x + 3} y2="139" stroke={accent} strokeWidth="1.1" strokeOpacity="0.6" />
+                </g>
+              );
+            })}
+            {/* Interlocking edge highlight */}
+            <line x1="46" y1="152" x2="234" y2="152" stroke={strokePrimary} strokeWidth="1" strokeDasharray="3 2" />
+            <text x="140" y="166" textAnchor="middle" fontSize="9" fill={strokePrimary} fontFamily="IBM Plex Mono, monospace">INTERLOCKING FLUTED LOUVERS</text>
+          </g>
+        )}
       </svg>
     </div>
   );
@@ -1208,6 +997,10 @@ function ResilientImage({
   loading?: 'eager' | 'lazy';
 }) {
   const [errored, setErrored] = useState(false);
+
+  useEffect(() => {
+    setErrored(false);
+  }, [src]);
 
   if (errored) {
     return (
@@ -1231,6 +1024,48 @@ function ResilientImage({
       onError={() => setErrored(true)}
       className={className}
     />
+  );
+}
+
+/* Catalog photo container with automatic CAD diagram fallback */
+function ProductMedia({
+  src,
+  alt,
+  diagramType,
+  category,
+  compact = false,
+}: {
+  src?: string;
+  alt: string;
+  diagramType: ProductItem['diagramType'];
+  category: ProductCategory;
+  compact?: boolean;
+}) {
+  const [errored, setErrored] = useState(false);
+
+  useEffect(() => {
+    setErrored(false);
+  }, [src]);
+
+  if (!src || errored) {
+    return <ProductDiagram type={diagramType} category={category} compact={compact} />;
+  }
+
+  return (
+    <div
+      className={`relative overflow-hidden bg-slate-100 ${
+        compact ? 'h-44 w-full' : 'h-64 sm:h-72 w-full rounded-xl border border-slate-200'
+      }`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setErrored(true)}
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+    </div>
   );
 }
 
@@ -1300,6 +1135,19 @@ export default function App() {
   const [shadeGroupFilter, setShadeGroupFilter] = useState<'All' | 'Plain Solid' | 'Prelam Wood-Grain'>('All');
   const [selectedShade, setSelectedShade] = useState<BoardShade>(BOARD_SHADES[5]); // Burma Teak default
   const [copiedCoords, setCopiedCoords] = useState(false);
+  const [modalMediaMode, setModalMediaMode] = useState<'photo' | 'diagram'>('photo');
+  const [activeModalImage, setActiveModalImage] = useState<string>('');
+  const [estimatorOptionId, setEstimatorOptionId] = useState<string>('wall-louvers');
+  const [estimatorArea, setEstimatorArea] = useState<number>(150);
+  const [estimatorTier, setEstimatorTier] = useState<'standard' | 'premium' | 'exterior'>('premium');
+
+  useEffect(() => {
+    if (selectedProduct) {
+      const productImages = CATALOG_IMAGES.products as Record<string, string>;
+      setActiveModalImage(productImages[selectedProduct.id] || '');
+      setModalMediaMode('photo');
+    }
+  }, [selectedProduct]);
 
   // Quote Form State
   const [formData, setFormData] = useState({
@@ -1376,14 +1224,36 @@ export default function App() {
       if (!query) return true;
       return (
         product.name.toLowerCase().includes(query) ||
+        (product.menuLabel?.toLowerCase().includes(query) ?? false) ||
         product.category.toLowerCase().includes(query) ||
         product.thickness.toLowerCase().includes(query) ||
         product.shortDesc.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query) ||
         product.applications.some((a) => a.toLowerCase().includes(query)) ||
-        product.features.some((f) => f.toLowerCase().includes(query))
+        product.features.some((f) => f.toLowerCase().includes(query)) ||
+        product.specs.some(
+          (s) => s.label.toLowerCase().includes(query) || s.value.toLowerCase().includes(query)
+        )
       );
     });
   }, [categoryFilter, searchQuery]);
+
+  const activeEstimatorOption = useMemo(
+    () => ESTIMATOR_OPTIONS.find((o) => o.id === estimatorOptionId) ?? ESTIMATOR_OPTIONS[0],
+    [estimatorOptionId]
+  );
+
+  const clampedEstimatorArea = Math.max(
+    activeEstimatorOption.minArea,
+    Math.min(activeEstimatorOption.maxArea, Number.isFinite(estimatorArea) ? estimatorArea : activeEstimatorOption.defaultArea)
+  );
+  const activeTierConfig = activeEstimatorOption.tiers[estimatorTier];
+  const estimateMinInr = Math.round(clampedEstimatorArea * activeTierConfig.minRate);
+  const estimateMaxInr = Math.round(clampedEstimatorArea * activeTierConfig.maxRate);
+  const estimatedPieceCount = Math.max(
+    1,
+    Math.ceil(clampedEstimatorArea / activeEstimatorOption.coveragePerUnit)
+  );
 
 
   const scrollToSection = (id: string) => {
@@ -1483,6 +1353,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col">
+      <Preloader />
       {/* Top Utility Strip (non-sticky so mobile sticky height stays well under 15%) */}
       <div className="bg-[#0F291E] text-emerald-50 border-b border-emerald-950/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1575,7 +1446,7 @@ export default function App() {
                               }}
                               className="text-xs text-slate-600 hover:text-[#1B4332] text-left transition-colors leading-snug cursor-pointer"
                             >
-                              {prod.name}
+                              {prod.menuLabel ?? prod.name}
                             </button>
                           </li>
                         ))}
@@ -1592,6 +1463,13 @@ export default function App() {
               className="hover:text-[#1B4332] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Shades
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('estimator')}
+              className="hover:text-[#1B4332] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Estimator
             </button>
             <button
               type="button"
@@ -1656,7 +1534,7 @@ export default function App() {
               onClick={() => scrollToSection('products')}
               className="block w-full text-left py-2.5 text-sm font-medium text-slate-800 border-b border-slate-100"
             >
-              All 16 Products
+              All {PRODUCTS.length} Products
             </button>
             <button
               type="button"
@@ -1664,6 +1542,13 @@ export default function App() {
               className="block w-full text-left py-2.5 text-sm font-medium text-slate-800 border-b border-slate-100"
             >
               Sheet &amp; Board Shades
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('estimator')}
+              className="block w-full text-left py-2.5 text-sm font-medium text-slate-800 border-b border-slate-100"
+            >
+              Project Cost Estimator
             </button>
             <button
               type="button"
@@ -1984,8 +1869,10 @@ export default function App() {
                       className="text-left block w-full cursor-pointer border-b border-slate-200/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1B4332]"
                       aria-label={`View specifications for ${product.name}`}
                     >
-                      <ProductDiagram
-                        type={product.diagramType}
+                      <ProductMedia
+                        src={(CATALOG_IMAGES.products as Record<string, string>)[product.id]}
+                        alt={product.name}
+                        diagramType={product.diagramType}
                         category={product.category}
                         compact
                       />
@@ -2307,8 +2194,212 @@ export default function App() {
           </div>
         </section>
 
+        {/* 4a. Interactive Before & After Transformation Section */}
+        <BeforeAfterSlider />
+
+        {/* 4b. Interactive Project Cost Estimator (INR) */}
+        <section id="estimator" className="py-20 bg-[#F8FAFC] border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-10">
+              <p className="text-sm font-semibold text-[#B45309] mb-2">
+                Budget Planning Tool
+              </p>
+              <h2 className="text-3xl font-bold text-slate-900 tracking-tight text-balance">
+                Project Cost Estimator (INR)
+              </h2>
+              <p className="text-slate-600 mt-3 text-base leading-relaxed">
+                Get an indicative material estimate for WPC/PVC wall louvers, boards, doors, or
+                uPVC windows before requesting your final site quotation.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              {/* Controls */}
+              <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
+                <div>
+                  <label
+                    htmlFor="estimator-product"
+                    className="block text-sm font-semibold text-slate-900 mb-2"
+                  >
+                    Product Line
+                  </label>
+                  <select
+                    id="estimator-product"
+                    value={estimatorOptionId}
+                    onChange={(e) => {
+                      const next = ESTIMATOR_OPTIONS.find((o) => o.id === e.target.value);
+                      if (next) {
+                        setEstimatorOptionId(next.id);
+                        setEstimatorArea(next.defaultArea);
+                      }
+                    }}
+                    className="w-full px-4 py-3 text-sm font-medium bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1B4332]/25 focus:border-[#1B4332]"
+                  >
+                    {ESTIMATOR_OPTIONS.map((opt) => (
+                      <option key={opt.id} value={opt.id}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <span className="block text-sm font-semibold text-slate-900 mb-2">
+                    Grade / Finish
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {(['standard', 'premium', 'exterior'] as const).map((tierKey) => {
+                      const tier = activeEstimatorOption.tiers[tierKey];
+                      const active = estimatorTier === tierKey;
+                      return (
+                        <button
+                          key={tierKey}
+                          type="button"
+                          onClick={() => setEstimatorTier(tierKey)}
+                          className={`text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
+                            active
+                              ? 'border-[#1B4332] bg-[#E7F1EC]/60 text-slate-900'
+                              : 'border-slate-200 bg-white hover:border-slate-300 text-slate-700'
+                          }`}
+                        >
+                          <div className="text-sm font-bold text-slate-900 leading-snug">
+                            {tier.label}
+                          </div>
+                          <div className="text-xs text-slate-500 mt-1 leading-snug">
+                            {tier.desc}
+                          </div>
+                          <div className="text-xs font-mono font-semibold text-[#1B4332] mt-2 tabular-nums">
+                            ₹{tier.minRate}–₹{tier.maxRate}/sq.ft.
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-2">
+                    <label
+                      htmlFor="estimator-area-input"
+                      className="text-sm font-semibold text-slate-900"
+                    >
+                      {activeEstimatorOption.unitLabel}
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        id="estimator-area-input"
+                        type="number"
+                        min={activeEstimatorOption.minArea}
+                        max={activeEstimatorOption.maxArea}
+                        value={estimatorArea}
+                        onChange={(e) => {
+                          const parsed = Number(e.target.value);
+                          setEstimatorArea(Number.isNaN(parsed) ? activeEstimatorOption.minArea : parsed);
+                        }}
+                        className="w-24 px-3 py-1.5 text-sm font-mono font-semibold text-right border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1B4332]/25 focus:border-[#1B4332] tabular-nums"
+                      />
+                      <span className="text-xs font-medium text-slate-500">sq. ft.</span>
+                    </div>
+                  </div>
+                  <input
+                    type="range"
+                    min={activeEstimatorOption.minArea}
+                    max={activeEstimatorOption.maxArea}
+                    step={10}
+                    value={clampedEstimatorArea}
+                    onChange={(e) => setEstimatorArea(Number(e.target.value))}
+                    className="w-full accent-[#1B4332] cursor-pointer"
+                  />
+                  <div className="flex flex-wrap items-center justify-between gap-2 mt-3">
+                    <span className="text-xs text-slate-500">Quick sizes:</span>
+                    <div className="flex flex-wrap gap-2">
+                      {[100, 150, 250, 500].map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => setEstimatorArea(preset)}
+                          className={`px-3 py-1 text-xs font-semibold rounded-md border transition-colors cursor-pointer tabular-nums ${
+                            clampedEstimatorArea === preset
+                              ? 'border-[#1B4332] bg-[#1B4332] text-white'
+                              : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                          }`}
+                        >
+                          {preset} sq.ft.
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Result Summary */}
+              <div className="lg:col-span-5 bg-[#1B4332] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-300 uppercase tracking-wider mb-3">
+                    <Calculator className="w-4 h-4" />
+                    <span>Indicative Material Estimate</span>
+                  </div>
+                  <div className="text-sm text-emerald-100 mb-1">
+                    {activeTierConfig.label} · {clampedEstimatorArea.toLocaleString('en-IN')} sq. ft.
+                  </div>
+                  <div className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-white tabular-nums mt-2">
+                    ₹{estimateMinInr.toLocaleString('en-IN')} – ₹{estimateMaxInr.toLocaleString('en-IN')}
+                  </div>
+                  <p className="text-xs text-emerald-100/85 mt-3 leading-relaxed">
+                    Approximate material cost in INR before GST, trim accessories, and site
+                    installation. Bulk contractor orders qualify for factory-direct slabs.
+                  </p>
+
+                  <div className="mt-6 pt-5 border-t border-white/15 grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <div className="text-xs text-emerald-200">Approx. Quantity</div>
+                      <div className="font-bold text-white mt-0.5 tabular-nums">
+                        {estimatedPieceCount} {activeEstimatorOption.pieceName}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-emerald-200">Rate Band</div>
+                      <div className="font-bold text-white mt-0.5 tabular-nums">
+                        ₹{activeTierConfig.minRate} – ₹{activeTierConfig.maxRate} / sq. ft.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleEnquireProduct(
+                        activeTierConfig.productId,
+                        undefined,
+                        `Estimate request for ${activeEstimatorOption.label} (${activeTierConfig.label}) — approx. ${clampedEstimatorArea} sq. ft. (est. ₹${estimateMinInr.toLocaleString('en-IN')}–₹${estimateMaxInr.toLocaleString('en-IN')}).`
+                      )
+                    }
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#0F291E] bg-amber-400 hover:bg-amber-300 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <span>Request Exact Site Quote</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <a
+                    href={`https://wa.me/918047767846?text=${encodeURIComponent(
+                      `Hello Bhardwaj Plastiwood, I used the estimator for ${activeEstimatorOption.label} (${activeTierConfig.label}) for approx. ${clampedEstimatorArea} sq. ft. (est. ₹${estimateMinInr.toLocaleString('en-IN')}–₹${estimateMaxInr.toLocaleString('en-IN')}). Please share the exact rate.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white border border-white/25 hover:bg-white/10 rounded-lg transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-amber-300" />
+                    <span>Send Estimate on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 5. Featured Projects Showcase */}
-        <section id="projects" className="py-20 bg-[#F8FAFC] border-b border-slate-200">
+        <section id="projects" className="py-20 bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
@@ -2378,7 +2469,7 @@ export default function App() {
         </section>
 
         {/* 6. Interactive "Get In Touch / Quick Quote" Section */}
-        <section id="contact" className="py-20 bg-white">
+        <section id="contact" className="py-20 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12">
               <p className="text-sm font-semibold text-[#B45309] mb-2">
@@ -2939,11 +3030,95 @@ export default function App() {
             </div>
 
             <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8">
-              <div className="md:col-span-5 space-y-5">
-                <ProductDiagram
-                  type={selectedProduct.diagramType}
-                  category={selectedProduct.category}
-                />
+              <div className="md:col-span-5 space-y-4">
+                <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+                  <button
+                    type="button"
+                    onClick={() => setModalMediaMode('photo')}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                      modalMediaMode === 'photo'
+                        ? 'bg-white text-slate-900 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Catalog Photo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModalMediaMode('diagram')}
+                    className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                      modalMediaMode === 'diagram'
+                        ? 'bg-white text-slate-900 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    CAD Diagram
+                  </button>
+                </div>
+
+                {modalMediaMode === 'photo' ? (
+                  <ProductMedia
+                    src={
+                      activeModalImage ||
+                      (CATALOG_IMAGES.products as Record<string, string>)[selectedProduct.id]
+                    }
+                    alt={selectedProduct.name}
+                    diagramType={selectedProduct.diagramType}
+                    category={selectedProduct.category}
+                  />
+                ) : (
+                  <ProductDiagram
+                    type={selectedProduct.diagramType}
+                    category={selectedProduct.category}
+                  />
+                )}
+
+                {(
+                  (
+                    CATALOG_IMAGES.variants as Record<
+                      string,
+                      Array<{ label: string; url: string }>
+                    >
+                  )[selectedProduct.id] ?? []
+                ).length > 0 && (
+                  <div className="grid grid-cols-3 gap-2">
+                    {(
+                      CATALOG_IMAGES.variants as Record<
+                        string,
+                        Array<{ label: string; url: string }>
+                      >
+                    )[selectedProduct.id].map((variant) => {
+                      const isActive =
+                        modalMediaMode === 'photo' && activeModalImage === variant.url;
+                      return (
+                        <button
+                          key={variant.url}
+                          type="button"
+                          onClick={() => {
+                            setModalMediaMode('photo');
+                            setActiveModalImage(variant.url);
+                          }}
+                          className={`rounded-lg overflow-hidden border text-left transition-colors cursor-pointer ${
+                            isActive
+                              ? 'border-[#1B4332] ring-2 ring-[#1B4332]/20'
+                              : 'border-slate-200 hover:border-slate-400'
+                          }`}
+                        >
+                          <img
+                            src={variant.url}
+                            alt={variant.label}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-14 object-cover"
+                          />
+                          <span className="block px-1.5 py-1 text-[10px] font-medium text-slate-700 truncate bg-white">
+                            {variant.label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
                 <div>
                   <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
                     Available Finishes
@@ -3012,15 +3187,15 @@ export default function App() {
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <a
-                    href={`https://wa.me/919811974609?text=${encodeURIComponent(
-                      `Hello Bhardwaj Plastiwood, please share rates & availability for ${selectedProduct.name} (${selectedProduct.thickness}).`
+                    href={`https://wa.me/918047767846?text=${encodeURIComponent(
+                      `Hello Bhardwaj Plastiwood, please share rates & availability for ${selectedProduct.name} (${selectedProduct.category} · ${selectedProduct.thickness}).`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 text-[#1B4332]" />
-                    <span>Ask Rate on WhatsApp</span>
+                    <span>Ask Rate on WhatsApp (+91-8047767846)</span>
                   </a>
                 </div>
               </div>
@@ -3099,6 +3274,37 @@ export default function App() {
                   <p>+91-9811974609 (Surender)</p>
                   <p>+91-8368370854 (Vikas)</p>
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {[
+                  { label: 'WPC Division Brochure', src: CATALOG_IMAGES.brochures.wpc },
+                  { label: 'PVC Division Brochure', src: CATALOG_IMAGES.brochures.pvc },
+                  { label: 'uPVC Division Brochure', src: CATALOG_IMAGES.brochures.upvc },
+                ].map((brochure) => (
+                  <a
+                    key={brochure.label}
+                    href={brochure.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group border border-slate-200 rounded-xl overflow-hidden bg-slate-50 hover:border-[#1B4332] transition-colors flex flex-col"
+                  >
+                    <div className="aspect-[3/4] overflow-hidden bg-slate-100">
+                      <ResilientImage
+                        src={brochure.src}
+                        alt={brochure.label}
+                        fallbackTitle={brochure.label}
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                      />
+                    </div>
+                    <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-white border-t border-slate-200">
+                      <span className="text-xs font-semibold text-slate-800 truncate">
+                        {brochure.label}
+                      </span>
+                      <ExternalLink className="w-3.5 h-3.5 text-[#1B4332] shrink-0" />
+                    </div>
+                  </a>
+                ))}
               </div>
 
               {(['uPVC', 'WPC', 'PVC'] as ProductCategory[]).map((cat) => (
