@@ -1077,8 +1077,10 @@ function buildBrochureHtml(): string {
       <tr>
         <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">${p.name}</td>
         <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;font-family:monospace;color:#1b4332;">${p.thickness}</td>
-        <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#334155;">${p.shortDesc}</td>
-        <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#475569;">${p.applications.slice(0, 2).join(', ')}</td>
+        <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#334155;">${p.shortDesc}<br /><span style="color:#64748b;font-size:11px;">${p.description}</span></td>
+        <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#475569;">${p.features.join('<br />• ')}</td>
+        <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#475569;">${p.finishes.join(', ')}</td>
+        <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#475569;">${p.applications.join(', ')}</td>
       </tr>`
       )
       .join('');
@@ -1096,7 +1098,16 @@ function buildBrochureHtml(): string {
     <p style="margin:8px 0 0;font-size:13px;color:#0f172a;"><strong>Surender Bhardwaj:</strong> +91-9811974609 &nbsp;|&nbsp; <strong>Vikas Bhardwaj:</strong> +91-8368370854</p>
     <p style="margin:4px 0 0;font-size:13px;color:#334155;"><strong>Address:</strong> Behind Ved Mandir, Keshav Nagar, Burari, Delhi 110084 &nbsp;|&nbsp; <strong>Coordinates:</strong> 28.780353145717378, 77.18300534146867</p>
   </header>
-  <p style="font-size:13px;color:#334155;margin-bottom:24px;"><strong>Institutional Compatibility:</strong> MES (Military Engineer Services) · CPWD · PWD · DDA · Indian Railways · State Housing Boards</p>
+  <p style="font-size:13px;color:#334155;margin-bottom:12px;"><strong>Institutional Compatibility:</strong> MES (Military Engineer Services) · CPWD · PWD · DDA · Indian Railways · State Housing Boards</p>
+  <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 16px;margin-bottom:24px;font-size:13px;color:#14532d;line-height:1.7;">
+    <strong>Why Bhardwaj Plastiwood?</strong><br />
+    • 100% waterproof &amp; termite-proof — no swelling, warping or pest treatment<br />
+    • Factory-finished boards, doors &amp; profiles — virtually no painting or polishing needed<br />
+    • Ideal for bathrooms, balconies, kitchens &amp; exteriors where wood/plywood fail<br />
+    • Site measurement, fabrication guidance &amp; installation support across Delhi NCR<br />
+    <strong>How to order:</strong> Call/WhatsApp <strong>+91-8368370854</strong> (Vikas Bhardwaj) or <strong>+91-9811974609</strong> (Surender Bhardwaj) with your sizes — or use the estimator on our website for an indicative rate, then confirm the exact site quote with our team.<br />
+    <strong>Care:</strong> Clean with a soft damp cloth; avoid harsh solvents. Ask our team for project-specific warranty &amp; installation guidance.
+  </div>
   ${(['uPVC', 'WPC', 'PVC'] as ProductCategory[])
     .map(
       (cat) => `
@@ -1108,6 +1119,8 @@ function buildBrochureHtml(): string {
             <th style="padding:10px 12px;border-bottom:2px solid #cbd5e1;">Product</th>
             <th style="padding:10px 12px;border-bottom:2px solid #cbd5e1;">Thickness / Spec</th>
             <th style="padding:10px 12px;border-bottom:2px solid #cbd5e1;">Overview</th>
+            <th style="padding:10px 12px;border-bottom:2px solid #cbd5e1;">Key Features</th>
+            <th style="padding:10px 12px;border-bottom:2px solid #cbd5e1;">Finishes &amp; Options</th>
             <th style="padding:10px 12px;border-bottom:2px solid #cbd5e1;">Key Applications</th>
           </tr>
         </thead>
@@ -3320,6 +3333,8 @@ export default function App() {
                           <th className="py-2.5 px-4 font-semibold border-b border-slate-200">Product</th>
                           <th className="py-2.5 px-4 font-semibold border-b border-slate-200">Thickness / Series</th>
                           <th className="py-2.5 px-4 font-semibold border-b border-slate-200">Summary</th>
+                          <th className="py-2.5 px-4 font-semibold border-b border-slate-200">Key Features</th>
+                          <th className="py-2.5 px-4 font-semibold border-b border-slate-200">Finishes &amp; Applications</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
@@ -3329,7 +3344,21 @@ export default function App() {
                             <td className="py-2.5 px-4 font-mono text-[#1B4332] tabular-nums whitespace-nowrap">
                               {prod.thickness}
                             </td>
-                            <td className="py-2.5 px-4 text-slate-600">{prod.shortDesc}</td>
+                            <td className="py-2.5 px-4 text-slate-600">
+                              {prod.shortDesc}
+                              <span className="block text-[11px] text-slate-500 mt-1">{prod.description}</span>
+                            </td>
+                            <td className="py-2.5 px-4 text-slate-600">
+                              <ul className="list-disc pl-4 space-y-0.5">
+                                {prod.features.slice(0, 3).map((f) => (
+                                  <li key={f}>{f}</li>
+                                ))}
+                              </ul>
+                            </td>
+                            <td className="py-2.5 px-4 text-slate-600">
+                              <span className="font-medium text-slate-800">Finishes:</span> {prod.finishes.join(', ')}
+                              <span className="block mt-1"><span className="font-medium text-slate-800">Best for:</span> {prod.applications.join(', ')}</span>
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -3342,6 +3371,8 @@ export default function App() {
                 <Award className="w-4 h-4 text-[#1B4332] shrink-0" />
                 <span>
                   Compatible with MES, CPWD, PWD, DDA, Indian Railways &amp; State Housing Board specifications.
+                  100% waterproof &amp; termite-proof · Factory-finished, no painting needed · For exact rates, call/WhatsApp
+                  +91-8368370854 (Vikas) or +91-9811974609 (Surender) with your sizes.
                 </span>
               </div>
             </div>
