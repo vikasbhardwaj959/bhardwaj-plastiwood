@@ -190,8 +190,8 @@ const BOARD_SHADES: BoardShade[] = [
     id: 'classic-brown',
     name: 'Classic Brown',
     group: 'Plain Solid',
-    hex: '#5D4433',
-    edgeHex: '#3E2D22',
+    hex: '#66452E',
+    edgeHex: '#46301F',
     finish: 'Silky Matte Solid',
     thicknesses: '5mm – 25mm',
     bestFor: 'Exterior partitions, vanities & heavy-use doors',
@@ -223,8 +223,8 @@ const BOARD_SHADES: BoardShade[] = [
     id: 'rich-walnut',
     name: 'Rich Walnut',
     group: 'Prelam Wood-Grain',
-    hex: '#5A3B28',
-    edgeHex: '#3C2618',
+    hex: '#4A2E1E',
+    edgeHex: '#2E1C11',
     finish: 'Prelam Matte Wood',
     thicknesses: '4mm – 35mm',
     bestFor: 'Main CNC entrance doors, lower kitchen cabinets',
@@ -234,8 +234,8 @@ const BOARD_SHADES: BoardShade[] = [
     id: 'golden-pine',
     name: 'Golden Pine',
     group: 'Prelam Wood-Grain',
-    hex: '#CFA56E',
-    edgeHex: '#A27B48',
+    hex: '#DDBB8A',
+    edgeHex: '#B08D57',
     finish: 'Light Timber Grain',
     thicknesses: '4mm – 25mm',
     bestFor: 'False ceilings, bright wall cladding & study rooms',
@@ -245,8 +245,8 @@ const BOARD_SHADES: BoardShade[] = [
     id: 'malaysian-wood',
     name: 'Malaysian Wood',
     group: 'Prelam Wood-Grain',
-    hex: '#8C5835',
-    edgeHex: '#633B22',
+    hex: '#7C4A2A',
+    edgeHex: '#54331C',
     finish: 'Deep Timber Prelam',
     thicknesses: '5mm – 30mm',
     bestFor: 'Corridors, institutional doors & facade louvers',
@@ -256,8 +256,8 @@ const BOARD_SHADES: BoardShade[] = [
     id: 'apple-wood',
     name: 'Apple Wood',
     group: 'Prelam Wood-Grain',
-    hex: '#B87C55',
-    edgeHex: '#875637',
+    hex: '#A96A48',
+    edgeHex: '#7D4C30',
     finish: 'Warm Satin Wood-Grain',
     thicknesses: '4mm – 25mm',
     bestFor: 'Wall panels, wardrobes & hotel room doors',
@@ -1472,6 +1472,13 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => scrollToSection('transformation')}
+              className="hover:text-[#1B4332] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Transformation
+            </button>
+            <button
+              type="button"
               onClick={() => scrollToSection('shades')}
               className="hover:text-[#1B4332] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
@@ -1548,6 +1555,13 @@ export default function App() {
               className="block w-full text-left py-2.5 text-sm font-medium text-slate-800 border-b border-slate-100"
             >
               All {PRODUCTS.length} Products
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('transformation')}
+              className="block w-full text-left py-2.5 text-sm font-medium text-slate-800 border-b border-slate-100"
+            >
+              Before &amp; After Transformation
             </button>
             <button
               type="button"
@@ -1765,6 +1779,9 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* 1a. Interactive Before & After Transformation Section (second on page, right after hero) */}
+        <BeforeAfterSlider />
 
         {/* 3. Interactive Product Catalog (3-Pillar Architecture) */}
         <section id="products" className="py-20 bg-[#F8FAFC] border-b border-slate-200">
@@ -2013,7 +2030,7 @@ export default function App() {
                 <div className="flex-1 bg-[#F8FAFC] border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4">
                   <div className="flex items-start gap-4">
                     <div
-                      className={`w-16 h-16 rounded-lg shrink-0 border border-black/10 shadow-inner ${
+                      className={`w-24 h-24 rounded-xl shrink-0 border border-black/10 shadow-inner ${
                         selectedShade.group === 'Prelam Wood-Grain' ? 'swatch-grain' : 'swatch-matte'
                       }`}
                       style={{
@@ -2206,9 +2223,6 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* 4a. Interactive Before & After Transformation Section */}
-        <BeforeAfterSlider />
 
         {/* 4b. Interactive Project Cost Estimator (INR) */}
         <section id="estimator" className="py-20 bg-[#F8FAFC] border-b border-slate-200">

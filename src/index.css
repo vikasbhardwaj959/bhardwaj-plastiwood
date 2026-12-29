@@ -77,23 +77,43 @@
 
 /* Tactile wood-grain & silky-matte board swatch textures */
 .swatch-grain {
+  /* Layered long grain streaks + soft sheen — reads as a prelam wood finish, not a grid */
   background-image:
     repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.06) 0px,
-      rgba(255, 255, 255, 0.06) 2px,
-      rgba(0, 0, 0, 0.08) 2px,
-      rgba(0, 0, 0, 0.08) 5px,
-      rgba(255, 255, 255, 0.03) 5px,
-      rgba(255, 255, 255, 0.03) 11px
+      92deg,
+      rgba(0, 0, 0, 0.10) 0px,
+      rgba(0, 0, 0, 0.10) 2px,
+      rgba(255, 255, 255, 0.07) 2px,
+      rgba(255, 255, 255, 0.07) 4px,
+      transparent 4px,
+      transparent 11px,
+      rgba(0, 0, 0, 0.05) 11px,
+      rgba(0, 0, 0, 0.05) 12px,
+      transparent 12px,
+      transparent 23px
     ),
     repeating-linear-gradient(
-      176deg,
+      88deg,
       transparent 0px,
-      transparent 18px,
-      rgba(0, 0, 0, 0.05) 19px,
-      transparent 22px
+      transparent 17px,
+      rgba(255, 230, 190, 0.10) 17px,
+      rgba(255, 230, 190, 0.10) 20px,
+      transparent 20px,
+      transparent 39px,
+      rgba(0, 0, 0, 0.07) 39px,
+      rgba(0, 0, 0, 0.07) 41px,
+      transparent 41px,
+      transparent 58px
+    ),
+    linear-gradient(
+      101deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.03) 26%,
+      transparent 48%,
+      rgba(0, 0, 0, 0.12) 82%,
+      rgba(255, 240, 210, 0.06) 100%
     );
+  background-blend-mode: overlay, normal, normal;
 }
 
 .swatch-matte {
