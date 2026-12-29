@@ -87,6 +87,39 @@ export default function BeforeAfterSlider({
     };
   }, [isDragging, updateFromClientX]);
 
+  // Auto-demo sweep the first time the slider scrolls into view, so visitors
+  // immediately notice it is interactive. Stops permanently on first interaction.
+  useEffect(() => {
+    if (hasInteracted) return undefined;
+    const el = containerRef.current;
+    if (!el || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let raf = 0;
+    let cancelled = false;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting || cancelled) return;
+        const t0 = performance.now();
+        const dur = 3400;
+        const tick = (now) => {
+          if (cancelled) return;
+          const p = Math.min(1, (now - t0) / dur);
+          setSliderPosition(50 + Math.sin(p * Math.PI * 2) * 24 * (1 - p * 0.35));
+          if (p < 1) raf = requestAnimationFrame(tick);
+          else setSliderPosition(50);
+        };
+        raf = requestAnimationFrame(tick);
+        obs.disconnect();
+      },
+      { threshold: 0.35 }
+    );
+    obs.observe(el);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      obs.disconnect();
+    };
+  }, [hasInteracted]);
+
   const handleKeyDown = (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
