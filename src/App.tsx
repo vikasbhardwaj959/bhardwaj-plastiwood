@@ -2382,7 +2382,7 @@ export default function App() {
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <a
-                    href={`https://wa.me/918047767846?text=${encodeURIComponent(
+                    href={`https://wa.me/918368370854?text=${encodeURIComponent(
                       `Hello Bhardwaj Plastiwood, I used the estimator for ${activeEstimatorOption.label} (${activeTierConfig.label}) for approx. ${clampedEstimatorArea} sq. ft. (est. ₹${estimateMinInr.toLocaleString('en-IN')}–₹${estimateMaxInr.toLocaleString('en-IN')}). Please share the exact rate.`
                     )}`}
                     target="_blank"
@@ -3187,7 +3187,7 @@ export default function App() {
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <a
-                    href={`https://wa.me/918047767846?text=${encodeURIComponent(
+                    href={`https://wa.me/918368370854?text=${encodeURIComponent(
                       `Hello Bhardwaj Plastiwood, please share rates & availability for ${selectedProduct.name} (${selectedProduct.category} · ${selectedProduct.thickness}).`
                     )}`}
                     target="_blank"
@@ -3195,7 +3195,7 @@ export default function App() {
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 text-[#1B4332]" />
-                    <span>Ask Rate on WhatsApp (+91-8047767846)</span>
+                    <span>Ask Rate on WhatsApp (+91-8368370854)</span>
                   </a>
                 </div>
               </div>
