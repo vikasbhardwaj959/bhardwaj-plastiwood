@@ -12,8 +12,7 @@ export const CATALOG_IMAGES = {
       'https://bhardwaj-plastiwood.ai.studio/assets/exterior_wpc_louvers_1798358823219-BkQv6I5T.jpg',
     upvcWindows:
       'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726476953.jpg',
-    modularInteriors:
-      'https://bhardwaj-plastiwood.ai.studio/assets/kitchen_after_plastiwood_1798358196808-CcAhSYSI.jpg',
+    modularInteriors: '/src/assets/images/kitchen-after-plastiwood.jpg',
   },
 
   projects: {
@@ -26,10 +25,8 @@ export const CATALOG_IMAGES = {
   },
 
   showcases: {
-    kitchenAfter:
-      'https://bhardwaj-plastiwood.ai.studio/assets/kitchen_after_plastiwood_1798358196808-CcAhSYSI.jpg',
-    kitchenBefore:
-      'https://bhardwaj-plastiwood.ai.studio/assets/kitchen_before_plywood_1798358219392-9H7LaneY.jpg',
+    kitchenAfter: '/src/assets/images/kitchen-after-plastiwood.jpg',
+    kitchenBefore: '/src/assets/images/kitchen-before-plywood.jpg',
     pvcCharcoalLouvers:
       'https://bhardwaj-plastiwood.ai.studio/assets/pvc_charcoal_louvers_1798358824475-BbnZdX8e.jpg',
     wpcFlutedLouvers:
@@ -171,11 +168,11 @@ export const CATALOG_IMAGES = {
       },
       {
         label: 'Plastiwood Kitchen (After)',
-        url: 'https://bhardwaj-plastiwood.ai.studio/assets/kitchen_after_plastiwood_1798358196808-CcAhSYSI.jpg',
+        url: '/src/assets/images/kitchen-after-plastiwood.jpg',
       },
       {
         label: 'Plywood Kitchen (Before)',
-        url: 'https://bhardwaj-plastiwood.ai.studio/assets/kitchen_before_plywood_1798358219392-9H7LaneY.jpg',
+        url: '/src/assets/images/kitchen-before-plywood.jpg',
       },
     ],
     'wpc-fluted-wall-louvers': [
@@ -327,7 +324,7 @@ export const CATALOG_IMAGES = {
       },
       {
         label: 'Plastiwood Kitchen (After)',
-        url: 'https://bhardwaj-plastiwood.ai.studio/assets/kitchen_after_plastiwood_1798358196808-CcAhSYSI.jpg',
+        url: '/src/assets/images/kitchen-after-plastiwood.jpg',
       },
     ],
   },
