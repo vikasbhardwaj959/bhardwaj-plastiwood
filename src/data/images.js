@@ -11,7 +11,7 @@ export const CATALOG_IMAGES = {
     wpcDoors:
       'https://bhardwaj-plastiwood.ai.studio/assets/exterior_wpc_louvers_1798358823219-BkQv6I5T.jpg',
     upvcWindows:
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050028.jpg',
+      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726476953.jpg',
     modularInteriors:
       'https://bhardwaj-plastiwood.ai.studio/assets/kitchen_after_plastiwood_1798358196808-CcAhSYSI.jpg',
   },
@@ -218,6 +218,116 @@ export const CATALOG_IMAGES = {
       {
         label: 'WPC Decorative Jali',
         url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1794912914.jpg',
+      },
+    ],
+    'upvc-casement-window': [
+      {
+        label: 'uPVC Casement Window',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726476953.jpg',
+      },
+      {
+        label: '3-Track Sliding Window',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726141723.jpg',
+      },
+      {
+        label: '2.5-Track Sliding Window',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726228939.jpg',
+      },
+    ],
+    'upvc-casement-door': [
+      {
+        label: 'uPVC Casement Door',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050866.jpg',
+      },
+      {
+        label: 'uPVC Two-Track Sliding Door',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050028.jpg',
+      },
+    ],
+    'upvc-sliding-door': [
+      {
+        label: 'uPVC Two-Track Sliding Door',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050028.jpg',
+      },
+      {
+        label: 'uPVC Casement Door',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050866.jpg',
+      },
+    ],
+    'upvc-profiles': [
+      {
+        label: 'uPVC Profile',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727178315.jpg',
+      },
+      {
+        label: 'Casement Window (Profile in Use)',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726476953.jpg',
+      },
+    ],
+    'wpc-door-frame': [
+      {
+        label: 'WPC Door Frame (Chaukhat)',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726480879.jpg',
+      },
+      {
+        label: 'CNC Design WPC Door',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725960153.jpg',
+      },
+    ],
+    'cnc-design-wpc-door': [
+      {
+        label: 'CNC Design WPC Door',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725960153.jpg',
+      },
+      {
+        label: 'WPC Hot Press Door',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726133906.png',
+      },
+      {
+        label: 'Standard WPC Door',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726134932.png',
+      },
+    ],
+    'wpc-sheet-board': [
+      {
+        label: 'WPC Sheet / Board',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725971685.png',
+      },
+      {
+        label: 'PVC Sheet (5–35mm)',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725873322.png',
+      },
+      {
+        label: 'Wall Paneling & False Ceiling',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727178191.jpg',
+      },
+    ],
+    'pvc-sheet-board': [
+      {
+        label: 'PVC Sheet (5–35mm)',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725873322.png',
+      },
+      {
+        label: 'WPC Sheet / Board',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725971685.png',
+      },
+      {
+        label: 'Wall Paneling & False Ceiling',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727178191.jpg',
+      },
+    ],
+    'pvc-modular-kitchen': [
+      {
+        label: 'PVC Kitchen Cup Board',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726053797.jpg',
+      },
+      {
+        label: 'WPC Kitchen Cupboard',
+        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725876906.jpg',
+      },
+      {
+        label: 'Plastiwood Kitchen (After)',
+        url: 'https://bhardwaj-plastiwood.ai.studio/assets/kitchen_after_plastiwood_1798358196808-CcAhSYSI.jpg',
       },
     ],
   },
