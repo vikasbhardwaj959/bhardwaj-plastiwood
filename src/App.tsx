@@ -334,24 +334,24 @@ const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     pieceName: 'fluted panels',
     tiers: {
       standard: {
-        label: 'PVC Charcoal Louvers',
-        desc: 'Lightweight indoor fluted panels',
-        minRate: 115,
-        maxRate: 155,
+        label: 'PVC Louvers',
+        desc: 'Louvers @ ₹1,500/sqm (₹139/sq.ft.)',
+        minRate: 139,
+        maxRate: 139,
         productId: 'pvc-charcoal-louvers',
       },
       premium: {
         label: 'WPC Fluted Louvers',
-        desc: 'Acoustic-friendly living & TV walls',
-        minRate: 165,
-        maxRate: 235,
+        desc: 'Acoustic-friendly living & TV walls — from ₹1,500/sqm',
+        minRate: 139,
+        maxRate: 175,
         productId: 'wpc-fluted-wall-louvers',
       },
       exterior: {
         label: 'Exterior WPC Louvers',
         desc: 'UV-resistant facade & balcony cladding',
-        minRate: 265,
-        maxRate: 360,
+        minRate: 175,
+        maxRate: 240,
         productId: 'exterior-wpc-louvers',
       },
     },
@@ -367,24 +367,24 @@ const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     pieceName: 'T&G panels',
     tiers: {
       standard: {
-        label: 'Plain Solid 4mm',
-        desc: 'Damp-wall & utility coverage',
-        minRate: 48,
-        maxRate: 65,
+        label: 'Solid Wall Panelling',
+        desc: 'Solid panelling @ ₹1,450/sqm (₹135/sq.ft.)',
+        minRate: 135,
+        maxRate: 135,
         productId: 'pvc-wall-paneling',
       },
       premium: {
         label: 'Prelam Wood-Grain 5mm',
-        desc: 'Living room & office interiors',
-        minRate: 68,
-        maxRate: 92,
+        desc: 'Living room & office interiors — from ₹1,450/sqm',
+        minRate: 135,
+        maxRate: 160,
         productId: 'pvc-wall-paneling',
       },
       exterior: {
         label: 'Heavy Ceiling Grade',
         desc: 'Semi-outdoor covered soffits',
-        minRate: 85,
-        maxRate: 115,
+        minRate: 160,
+        maxRate: 185,
         productId: 'pvc-wall-paneling',
       },
     },
@@ -433,25 +433,25 @@ const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     pieceName: 'door sets',
     tiers: {
       standard: {
-        label: 'Solid WPC Door Set',
-        desc: '25mm–30mm waterproof flush door',
-        minRate: 290,
-        maxRate: 380,
-        productId: 'wpc-solid-door',
+        label: '5mm Ivory Panel Door',
+        desc: 'Ivory @ ₹1,900/sqm · 10mm Ivory @ ₹2,600/sqm',
+        minRate: 177,
+        maxRate: 242,
+        productId: 'moulded-pvc-door',
       },
       premium: {
-        label: 'CNC Design WPC Door',
-        desc: 'Routed panel with chaukhat',
-        minRate: 410,
-        maxRate: 540,
-        productId: 'cnc-design-wpc-door',
+        label: '5mm Prelam Panel Door',
+        desc: 'Prelam @ ₹2,900/sqm · 10mm Prelam/Wood @ ₹3,900/sqm',
+        minRate: 269,
+        maxRate: 362,
+        productId: 'prelam-pvc-door',
       },
       exterior: {
-        label: 'Heavy Main-Entry Set',
-        desc: 'High-density solid frame & shutter',
-        minRate: 520,
-        maxRate: 680,
-        productId: 'wpc-door-frame',
+        label: 'Flush Door',
+        desc: 'Flush door @ ₹4,900/sqm',
+        minRate: 455,
+        maxRate: 455,
+        productId: 'wpc-solid-door',
       },
     },
   },
@@ -467,23 +467,23 @@ const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     tiers: {
       standard: {
         label: '2-Track Sliding (White)',
-        desc: 'Single clear/tinted glass',
-        minRate: 380,
-        maxRate: 460,
+        desc: 'Single clear/tinted glass — window rates ₹420–₹730/sq.ft. by size & glass',
+        minRate: 420,
+        maxRate: 500,
         productId: 'upvc-sliding-window',
       },
       premium: {
         label: '2.5 / 3-Track + Mesh',
         desc: 'SS mosquito mesh & toughened glass',
-        minRate: 490,
+        minRate: 500,
         maxRate: 620,
         productId: 'upvc-sliding-window',
       },
       exterior: {
         label: 'Wood-Laminated DGU',
         desc: 'Acoustic double-glazed casement',
-        minRate: 680,
-        maxRate: 860,
+        minRate: 620,
+        maxRate: 730,
         productId: 'upvc-casement-window',
       },
     },
@@ -1479,6 +1479,13 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => scrollToSection('service-areas')}
+              className="hover:text-[#1B4332] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Service Areas
+            </button>
+            <button
+              type="button"
               onClick={() => scrollToSection('shades')}
               className="hover:text-[#1B4332] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
@@ -1562,6 +1569,13 @@ export default function App() {
               className="block w-full text-left py-2.5 text-sm font-medium text-slate-800 border-b border-slate-100"
             >
               Before &amp; After Transformation
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('service-areas')}
+              className="block w-full text-left py-2.5 text-sm font-medium text-slate-800 border-b border-slate-100"
+            >
+              Delhi NCR Service Areas
             </button>
             <button
               type="button"
@@ -2425,6 +2439,42 @@ export default function App() {
           </div>
         </section>
 
+        {/* 4c. Rate Card (updated 30 Dec 2026) */}
+        <section id="rates" className="py-20 bg-white border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-10">
+              <p className="text-sm font-semibold text-[#B45309] mb-2">Updated Rates · 30 Dec 2026</p>
+              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">Panel Door, Panelling, Louver &amp; uPVC Window Rates</h2>
+              <p className="text-slate-600 mt-3 text-base leading-relaxed">Factory-direct Delhi NCR rates. Panel-door, panelling and louver rates are per sq.m.; uPVC windows are per sq.ft. depending on size and glass variant. Call or WhatsApp <a href="tel:+918368370854" className="font-semibold text-[#1B4332] underline">+91-8368370854</a> for your exact size quote.</p>
+            </div>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-sm">
+                <thead><tr className="bg-[#1B4332] text-white"><th className="py-3 px-5 font-semibold">Product</th><th className="py-3 px-5 font-semibold">Rate</th><th className="py-3 px-5 font-semibold">Unit</th></tr></thead>
+                <tbody className="divide-y divide-slate-100">
+                  {[
+                    ['Panel Door — 5mm, Ivory', '₹1,900', 'per sq.m.'],
+                    ['Panel Door — 10mm, Ivory', '₹2,600', 'per sq.m.'],
+                    ['Panel Door — 5mm, Prelam', '₹2,900', 'per sq.m.'],
+                    ['Panel Door — 10mm, Prelam / Wood Colour', '₹3,900', 'per sq.m.'],
+                    ['Flush Door', '₹4,900', 'per sq.m.'],
+                    ['Solid Wall Panelling', '₹1,450', 'per sq.m.'],
+                    ['Louvers', '₹1,500', 'per sq.m.'],
+                    ['uPVC Windows (by size & glass variant)', '₹420 – ₹730', 'per sq.ft.'],
+                  ].map((r) => (
+                    <tr key={r[0]} className="bg-white hover:bg-[#F8FAFC]">
+                      <td className="py-3 px-5 font-medium text-slate-900">{r[0]}</td>
+                      <td className="py-3 px-5 font-bold text-[#1B4332] tabular-nums">{r[1]}</td>
+                      <td className="py-3 px-5 text-slate-600">{r[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-slate-500 mt-3">Rates are indicative material rates before GST/installation unless quoted otherwise. Estimator above converts per-sq.m. rates to per-sq.ft. (1 sq.m. = 10.764 sq.ft.).</p>
+            <a href={`https://wa.me/918368370854?text=${encodeURIComponent('Hello Bhardwaj Plastiwood, please share exact rate for my size. I saw rates: Panel Door 5mm Ivory ₹1900/sqm, 10mm Ivory ₹2600/sqm, 5mm Prelam ₹2900/sqm, 10mm Prelam/Wood ₹3900/sqm, Flush Door ₹4900/sqm, Solid Wall Panelling ₹1450/sqm, Louvers ₹1500/sqm, uPVC Windows ₹420-730/sqft.')}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-5 px-5 py-3 rounded-lg bg-[#1B4332] text-white font-semibold hover:bg-[#0F291E]"><MessageCircle className="w-4 h-4" /> Get exact rate on WhatsApp (+91-8368370854)</a>
+          </div>
+        </section>
+
         {/* 5. Featured Projects Showcase */}
         <section id="projects" className="py-20 bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2495,7 +2545,44 @@ export default function App() {
           </div>
         </section>
 
-        {/* 6. Interactive "Get In Touch / Quick Quote" Section */}
+        {/* 6. Service Areas — Delhi NCR (local SEO) */}
+        <section id="service-areas" className="py-20 bg-white border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-10">
+              <p className="text-sm font-semibold text-[#B45309] mb-2">Factory in Burari, Delhi — Supply Across Delhi NCR</p>
+              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
+                WPC Doors, uPVC Windows &amp; PVC Solutions in Delhi NCR
+              </h2>
+              <p className="text-slate-600 mt-3 text-base leading-relaxed">
+                Bhardwaj Plastiwood manufactures and supplies 100% waterproof, termite-proof WPC doors and frames,
+                precision uPVC windows and doors, PVC wall panels, false ceilings and modular kitchens to homeowners,
+                builders, architects and institutional contractors across Delhi, Noida, Gurgaon, Ghaziabad and Faridabad.
+                Free site measurement support is available across Delhi NCR — call{' '}
+                <a href="tel:+919811974609" className="font-semibold text-[#1B4332] underline">+91-9811974609</a> or{' '}
+                <a href="tel:+918368370854" className="font-semibold text-[#1B4332] underline">+91-8368370854</a> for a quote.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {[
+                { city: 'Delhi', title: 'WPC Doors & uPVC Windows in Delhi', text: 'Factory outlet in Burari (Keshav Nagar): WPC chaukhat frames, doors, jali, wall panels and modular kitchens with site measurement in all Delhi areas.' },
+                { city: 'Noida', title: 'uPVC Windows & WPC Doors in Noida', text: '2, 2.5 and 3-track uPVC sliding windows, casement windows and WPC doors supplied for homes and projects in Noida & Greater Noida.' },
+                { city: 'Gurgaon', title: 'uPVC Windows & PVC Panels in Gurgaon', text: 'Sound-insulating uPVC windows, waterproof PVC wall paneling and modular kitchens for Gurgaon homes, offices and builder projects.' },
+                { city: 'Ghaziabad', title: 'WPC Doors & Frames in Ghaziabad', text: 'Termite-proof WPC door frames (chaukhat), solid and CNC doors, plus uPVC windows delivered across Ghaziabad and Vasundhara.' },
+                { city: 'Faridabad', title: 'PVC & WPC Solutions in Faridabad', text: 'PVC sheets, wall paneling, false ceilings and WPC louvers for residential and institutional sites in Faridabad.' },
+              ].map((a) => (
+                <article key={a.city} className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5">
+                  <h3 className="font-display text-base font-bold text-slate-900">{a.title}</h3>
+                  <p className="text-sm text-slate-600 mt-2 leading-relaxed">{a.text}</p>
+                  <a href="tel:+918368370854" className="inline-block mt-3 text-sm font-semibold text-[#B45309]">
+                    Call for {a.city} quote →
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Interactive "Get In Touch / Quick Quote" Section */}
         <section id="contact" className="py-20 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12">
@@ -2555,7 +2642,7 @@ export default function App() {
 
                     <div className="mt-6 flex flex-wrap items-center gap-3">
                       <a
-                        href={`https://wa.me/919811974609?text=${encodeURIComponent(
+                        href={`https://wa.me/918368370854?text=${encodeURIComponent(
                           `Hello Bhardwaj Plastiwood (Ref ${submittedRecord.refId}),\nName: ${submittedRecord.name}\nType: ${submittedRecord.customerType}\nProduct: ${submittedRecord.productName}\nPhone: ${submittedRecord.phone}\nNotes: ${submittedRecord.notes || 'Please share rate list and availability.'}`
                         )}`}
                         target="_blank"
