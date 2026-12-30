@@ -334,24 +334,24 @@ const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     pieceName: 'fluted panels',
     tiers: {
       standard: {
-        label: 'PVC Louvers',
-        desc: 'Louvers @ ₹1,500/sqm (₹139/sq.ft.)',
-        minRate: 139,
-        maxRate: 139,
+        label: 'PVC Louvers — ₹480/Piece',
+        desc: 'Rajshri IndiaMART @ ₹400/piece +20% (≈₹97/sq.ft.)',
+        minRate: 97,
+        maxRate: 97,
         productId: 'pvc-charcoal-louvers',
       },
       premium: {
         label: 'WPC Fluted Louvers',
-        desc: 'Acoustic-friendly living & TV walls — from ₹1,500/sqm',
-        minRate: 139,
-        maxRate: 175,
+        desc: 'Acoustic-friendly living & TV walls — from ₹480/piece',
+        minRate: 97,
+        maxRate: 125,
         productId: 'wpc-fluted-wall-louvers',
       },
       exterior: {
         label: 'Exterior WPC Louvers',
         desc: 'UV-resistant facade & balcony cladding',
-        minRate: 175,
-        maxRate: 240,
+        minRate: 125,
+        maxRate: 160,
         productId: 'exterior-wpc-louvers',
       },
     },
@@ -368,23 +368,23 @@ const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     tiers: {
       standard: {
         label: 'Solid Wall Panelling',
-        desc: 'Solid panelling @ ₹1,450/sqm (₹135/sq.ft.)',
-        minRate: 135,
-        maxRate: 135,
+        desc: 'Rajshri ₹250/sq.ft. +20% = ₹300/sq.ft. (₹3,229/sqm)',
+        minRate: 300,
+        maxRate: 300,
         productId: 'pvc-wall-paneling',
       },
       premium: {
-        label: 'Prelam Wood-Grain 5mm',
-        desc: 'Living room & office interiors — from ₹1,450/sqm',
-        minRate: 135,
-        maxRate: 160,
+        label: 'Acoustic Wall Panelling',
+        desc: 'Rajshri ₹300/sq.ft. +20% = ₹360/sq.ft. (₹3,875/sqm)',
+        minRate: 300,
+        maxRate: 360,
         productId: 'pvc-wall-paneling',
       },
       exterior: {
         label: 'Heavy Ceiling Grade',
-        desc: 'Semi-outdoor covered soffits',
-        minRate: 160,
-        maxRate: 185,
+        desc: 'Semi-outdoor covered soffits & false ceilings',
+        minRate: 360,
+        maxRate: 400,
         productId: 'pvc-wall-paneling',
       },
     },
@@ -401,23 +401,23 @@ const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     tiers: {
       standard: {
         label: '6mm – 12mm Sheet',
-        desc: 'Partitions, panelling & jali base',
-        minRate: 78,
-        maxRate: 135,
+        desc: 'Partitions, panelling & jali base (+20% updated)',
+        minRate: 94,
+        maxRate: 162,
         productId: 'wpc-sheet-board',
       },
       premium: {
         label: '18mm Cabinet Grade',
-        desc: 'Waterproof kitchens & wardrobes',
-        minRate: 155,
-        maxRate: 210,
+        desc: 'Waterproof kitchens & wardrobes (+20% updated)',
+        minRate: 186,
+        maxRate: 252,
         productId: 'wpc-sheet-board',
       },
       exterior: {
         label: '25mm – 35mm Heavy',
-        desc: 'High-density structural joinery',
-        minRate: 230,
-        maxRate: 320,
+        desc: 'High-density structural joinery (+20% updated)',
+        minRate: 276,
+        maxRate: 384,
         productId: 'wpc-sheet-board',
       },
     },
@@ -433,24 +433,24 @@ const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     pieceName: 'door sets',
     tiers: {
       standard: {
-        label: '5mm Ivory Panel Door',
-        desc: 'Ivory @ ₹1,900/sqm · 10mm Ivory @ ₹2,600/sqm',
-        minRate: 177,
-        maxRate: 242,
+        label: 'Solid Panel Door — Ivory/Plain',
+        desc: 'Rajshri ₹350/sq.ft. +20% = ₹420/sq.ft. (₹4,521/sqm)',
+        minRate: 420,
+        maxRate: 420,
         productId: 'moulded-pvc-door',
       },
       premium: {
-        label: '5mm Prelam Panel Door',
-        desc: 'Prelam @ ₹2,900/sqm · 10mm Prelam/Wood @ ₹3,900/sqm',
-        minRate: 269,
-        maxRate: 362,
+        label: 'Prelam Solid Panel Door',
+        desc: 'Prelam ₹400→₹480/sq.ft. · Brown/Wood-colour ₹450→₹540/sq.ft.',
+        minRate: 480,
+        maxRate: 540,
         productId: 'prelam-pvc-door',
       },
       exterior: {
-        label: 'Flush Door',
-        desc: 'Flush door @ ₹4,900/sqm',
-        minRate: 455,
-        maxRate: 455,
+        label: 'Flush / Moulded Solid WPC Door',
+        desc: 'Hot-press ₹400→₹480 · Moulded solid ₹500→₹600/sq.ft. (₹5,167–6,458/sqm)',
+        minRate: 480,
+        maxRate: 600,
         productId: 'wpc-solid-door',
       },
     },
@@ -466,24 +466,24 @@ const ESTIMATOR_OPTIONS: EstimatorOption[] = [
     pieceName: 'approx. bays',
     tiers: {
       standard: {
-        label: '2-Track Sliding (White)',
-        desc: 'Single clear/tinted glass — window rates ₹420–₹730/sq.ft. by size & glass',
-        minRate: 420,
-        maxRate: 500,
+        label: '2-Track / Openable Sliding',
+        desc: 'Rajshri ₹300–500/sq.ft. +20% = ₹360–600/sq.ft. by size & glass',
+        minRate: 360,
+        maxRate: 600,
         productId: 'upvc-sliding-window',
       },
       premium: {
         label: '2.5 / 3-Track + Mesh',
-        desc: 'SS mosquito mesh & toughened glass',
-        minRate: 500,
-        maxRate: 620,
+        desc: '3-track/net ₹500→₹600 · glass window ₹550→₹660/sq.ft.',
+        minRate: 600,
+        maxRate: 660,
         productId: 'upvc-sliding-window',
       },
       exterior: {
-        label: 'Wood-Laminated DGU',
-        desc: 'Acoustic double-glazed casement',
-        minRate: 620,
-        maxRate: 730,
+        label: 'Casement / Premium uPVC',
+        desc: 'Rajshri ₹800–1,000/sq.ft. +20% = ₹960–1,200/sq.ft.',
+        minRate: 960,
+        maxRate: 1200,
         productId: 'upvc-casement-window',
       },
     },
@@ -2443,23 +2443,24 @@ export default function App() {
         <section id="rates" className="py-20 bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-10">
-              <p className="text-sm font-semibold text-[#B45309] mb-2">Updated Rates · 30 Dec 2026</p>
+              <p className="text-sm font-semibold text-[#B45309] mb-2">Rates benchmarked on Rajshri Plastiwood (IndiaMART) + 20% · 30 Dec 2026</p>
               <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">Panel Door, Panelling, Louver &amp; uPVC Window Rates</h2>
-              <p className="text-slate-600 mt-3 text-base leading-relaxed">Factory-direct Delhi NCR rates. Panel-door, panelling and louver rates are per sq.m.; uPVC windows are per sq.ft. depending on size and glass variant. Call or WhatsApp <a href="tel:+918368370854" className="font-semibold text-[#1B4332] underline">+91-8368370854</a> for your exact size quote.</p>
+              <p className="text-slate-600 mt-3 text-base leading-relaxed">Factory-direct Delhi NCR rates, benchmarked on Rajshri Plastiwood's IndiaMART listings plus 20%. uPVC window rates vary by size and glass variant; louvers are priced per piece (standard fluted piece ≈ 5 sq.ft.). Call or WhatsApp <a href="tel:+918368370854" className="font-semibold text-[#1B4332] underline">+91-8368370854</a> for your exact size quote.</p>
             </div>
             <div className="overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full text-left text-sm">
                 <thead><tr className="bg-[#1B4332] text-white"><th className="py-3 px-5 font-semibold">Product</th><th className="py-3 px-5 font-semibold">Rate</th><th className="py-3 px-5 font-semibold">Unit</th></tr></thead>
                 <tbody className="divide-y divide-slate-100">
                   {[
-                    ['Panel Door — 5mm, Ivory', '₹1,900', 'per sq.m.'],
-                    ['Panel Door — 10mm, Ivory', '₹2,600', 'per sq.m.'],
-                    ['Panel Door — 5mm, Prelam', '₹2,900', 'per sq.m.'],
-                    ['Panel Door — 10mm, Prelam / Wood Colour', '₹3,900', 'per sq.m.'],
-                    ['Flush Door', '₹4,900', 'per sq.m.'],
-                    ['Solid Wall Panelling', '₹1,450', 'per sq.m.'],
-                    ['Louvers', '₹1,500', 'per sq.m.'],
-                    ['uPVC Windows (by size & glass variant)', '₹420 – ₹730', 'per sq.ft.'],
+                    ['Solid Panel Door — Ivory / Plain', '₹420', 'per sq.ft. (≈₹4,521/sq.m.)'],
+                    ['Prelam Solid Panel Door', '₹480', 'per sq.ft. (≈₹5,167/sq.m.)'],
+                    ['Brown / Wood-Colour Solid Panel Door', '₹540', 'per sq.ft. (≈₹5,812/sq.m.)'],
+                    ['Flush / Hot-Press & Moulded Solid WPC Door', '₹480 – ₹600', 'per sq.ft.'],
+                    ['Solid Wall Panelling / PVC Ceiling Sheet (5mm)', '₹300', 'per sq.ft. (≈₹3,229/sq.m.)'],
+                    ['Acoustic Wall Panelling & False Ceiling', '₹360', 'per sq.ft. (≈₹3,875/sq.m.)'],
+                    ['WPC / PVC Louvers', '₹480', 'per piece (≈₹97/sq.ft.)'],
+                    ['uPVC Windows — Openable / 2-Track Sliding', '₹360 – ₹600', 'per sq.ft.'],
+                    ['uPVC Windows — 3-Track, Glass & Casement', '₹600 – ₹1,200', 'per sq.ft.'],
                   ].map((r) => (
                     <tr key={r[0]} className="bg-white hover:bg-[#F8FAFC]">
                       <td className="py-3 px-5 font-medium text-slate-900">{r[0]}</td>
@@ -2470,8 +2471,8 @@ export default function App() {
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-slate-500 mt-3">Rates are indicative material rates before GST/installation unless quoted otherwise. Estimator above converts per-sq.m. rates to per-sq.ft. (1 sq.m. = 10.764 sq.ft.).</p>
-            <a href={`https://wa.me/918368370854?text=${encodeURIComponent('Hello Bhardwaj Plastiwood, please share exact rate for my size. I saw rates: Panel Door 5mm Ivory ₹1900/sqm, 10mm Ivory ₹2600/sqm, 5mm Prelam ₹2900/sqm, 10mm Prelam/Wood ₹3900/sqm, Flush Door ₹4900/sqm, Solid Wall Panelling ₹1450/sqm, Louvers ₹1500/sqm, uPVC Windows ₹420-730/sqft.')}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-5 px-5 py-3 rounded-lg bg-[#1B4332] text-white font-semibold hover:bg-[#0F291E]"><MessageCircle className="w-4 h-4" /> Get exact rate on WhatsApp (+91-8368370854)</a>
+            <p className="text-xs text-slate-500 mt-3">Rates are indicative material rates before GST/installation unless quoted otherwise, benchmarked on Rajshri Plastiwood's IndiaMART listings + 20% (1 sq.m. = 10.764 sq.ft.).</p>
+            <a href={`https://wa.me/918368370854?text=${encodeURIComponent('Hello Bhardwaj Plastiwood, please share exact rate for my size. I saw rates: Solid Panel Door ₹420/sqft, Prelam Panel Door ₹480/sqft, Brown/Wood Panel Door ₹540/sqft, Flush/Moulded WPC Door ₹480-600/sqft, Solid Wall Panelling ₹300/sqft, Acoustic Panelling ₹360/sqft, Louvers ₹480/piece, uPVC Windows ₹360-1200/sqft.')}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-5 px-5 py-3 rounded-lg bg-[#1B4332] text-white font-semibold hover:bg-[#0F291E]"><MessageCircle className="w-4 h-4" /> Get exact rate on WhatsApp (+91-8368370854)</a>
           </div>
         </section>
 
