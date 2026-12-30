@@ -1,6 +1,8 @@
 /**
  * Centralized catalog image URLs for Bhardwaj Plastiwood.
- * Keeps every product, hero, project, comparison, and brochure image organized in one place.
+ * Product photos sourced from Rajshri Plastiwood's IndiaMART store
+ * (indiamart.com/rajshri-plastiwood), downloaded 30 Dec 2026 and
+ * hosted locally under /src/assets/images/raj-*.jpg.
  */
 
 export const CATALOG_IMAGES = {
@@ -10,8 +12,7 @@ export const CATALOG_IMAGES = {
   hero: {
     wpcDoors:
       'https://bhardwaj-plastiwood.ai.studio/assets/exterior_wpc_louvers_1798358823219-BkQv6I5T.jpg',
-    upvcWindows:
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726476953.jpg',
+    upvcWindows: '/src/assets/images/raj-upvc-casement-window.jpg',
     modularInteriors: '/src/assets/images/kitchen-after-plastiwood.jpg',
   },
 
@@ -29,8 +30,7 @@ export const CATALOG_IMAGES = {
     kitchenBefore: '/src/assets/images/kitchen-before-plywood.jpg',
     pvcCharcoalLouvers:
       'https://bhardwaj-plastiwood.ai.studio/assets/pvc_charcoal_louvers_1798358824475-BbnZdX8e.jpg',
-    wpcFlutedLouvers:
-      'https://bhardwaj-plastiwood.ai.studio/assets/wpc_fluted_louvers_1798358823238-CdOYCxbP.jpg',
+    wpcFlutedLouvers: '/src/assets/images/raj-wpc-fluted-wall-louvers.jpg',
     exteriorWpcLouvers:
       'https://bhardwaj-plastiwood.ai.studio/assets/exterior_wpc_louvers_1798358823219-BkQv6I5T.jpg',
   },
@@ -42,151 +42,84 @@ export const CATALOG_IMAGES = {
   },
 
   products: {
-    // uPVC Range
-    'upvc-casement-window':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726476953.jpg',
-    'upvc-sliding-window':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726141723.jpg',
-    'upvc-casement-door':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050866.jpg',
-    'upvc-sliding-door':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050028.jpg',
-    'upvc-profiles':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727178315.jpg',
+    // uPVC Range (Rajshri IndiaMART photos)
+    'upvc-casement-window': '/src/assets/images/raj-upvc-casement-window.jpg',
+    'upvc-sliding-window': '/src/assets/images/raj-upvc-sliding-window.jpg',
+    'upvc-casement-door': '/src/assets/images/raj-upvc-casement-door.jpg',
+    'upvc-sliding-door': '/src/assets/images/raj-var-25track.jpg',
+    'upvc-profiles': '/src/assets/images/raj-upvc-profiles.jpg',
 
-    // WPC Range
-    'wpc-door-frame':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726480879.jpg',
-    'cnc-design-wpc-door':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725960153.jpg',
-    'wpc-solid-door':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726133906.png',
-    'wpc-sheet-board':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725971685.png',
-    'wpc-jali-grills':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1794912914.jpg',
-    'wpc-modular-kitchen':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725876906.jpg',
-    'wpc-fluted-wall-louvers':
-      'https://bhardwaj-plastiwood.ai.studio/assets/wpc_fluted_louvers_1798358823238-CdOYCxbP.jpg',
+    // WPC Range (Rajshri IndiaMART photos)
+    'wpc-door-frame': '/src/assets/images/raj-wpc-door-frame.jpg',
+    'cnc-design-wpc-door': '/src/assets/images/raj-cnc-design-wpc-door.jpg',
+    'wpc-solid-door': '/src/assets/images/raj-wpc-solid-door.jpg',
+    'wpc-sheet-board': '/src/assets/images/raj-wpc-sheet-board.jpg',
+    'wpc-jali-grills': '/src/assets/images/raj-wpc-jali-grills.jpg',
+    'wpc-modular-kitchen': '/src/assets/images/raj-var-lshape-kitchen.jpg',
+    'wpc-fluted-wall-louvers': '/src/assets/images/raj-wpc-fluted-wall-louvers.jpg',
     'exterior-wpc-louvers':
       'https://bhardwaj-plastiwood.ai.studio/assets/exterior_wpc_louvers_1798358823219-BkQv6I5T.jpg',
 
-    // PVC Range
-    'pvc-wall-paneling':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727178191.jpg',
+    // PVC Range (Rajshri IndiaMART photos)
+    'pvc-wall-paneling': '/src/assets/images/raj-var-ceiling.jpg',
     'pvc-charcoal-louvers':
       'https://bhardwaj-plastiwood.ai.studio/assets/pvc_charcoal_louvers_1798358824475-BbnZdX8e.jpg',
-    'pvc-sheet-board':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725873322.png',
-    'moulded-pvc-door':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726134123.png',
-    'prelam-pvc-door':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727177911.jpg',
-    'pvc-modular-kitchen':
-      'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726053797.jpg',
+    'pvc-sheet-board': '/src/assets/images/raj-pvc-sheet-board.jpg',
+    'moulded-pvc-door': '/src/assets/images/raj-moulded-pvc-door.jpg',
+    'prelam-pvc-door': '/src/assets/images/raj-prelam-pvc-door.jpg',
+    'pvc-modular-kitchen': '/src/assets/images/raj-pvc-modular-kitchen.jpg',
   },
 
-  // Additional variant photos for product specification modals
+  // Additional variant photos for product specification modals (Rajshri IndiaMART)
   variants: {
     'upvc-sliding-window': [
-      {
-        label: '3-Track Window',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726141723.jpg',
-      },
-      {
-        label: '2.5-Track Window',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726228939.jpg',
-      },
-      {
-        label: '2-Track Window',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726477380.png',
-      },
+      { label: '2-Track Window', url: '/src/assets/images/raj-upvc-sliding-window.jpg' },
+      { label: '2.5-Track Window', url: '/src/assets/images/raj-var-25track.jpg' },
+      { label: '3-Track Window', url: '/src/assets/images/raj-var-3track.jpg' },
+      { label: '3-Track Window with Net', url: '/src/assets/images/raj-var-3track-net.jpg' },
     ],
     'wpc-solid-door': [
-      {
-        label: 'WPC Hot Press Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726133906.png',
-      },
-      {
-        label: 'Standard WPC Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726134932.png',
-      },
+      { label: 'Moulded Solid WPC Door', url: '/src/assets/images/raj-wpc-solid-door.jpg' },
+      { label: 'Hot Press WPC Door', url: '/src/assets/images/raj-var-hotpress.jpg' },
+      { label: 'Modern WPC Door', url: '/src/assets/images/raj-var-modern-wpc.jpg' },
+      { label: 'White Engraved WPC Door', url: '/src/assets/images/raj-var-engraved.jpg' },
     ],
     'moulded-pvc-door': [
-      {
-        label: 'Moulded PVC Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726134123.png',
-      },
-      {
-        label: 'Solid Panel Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725959748.jpg',
-      },
+      { label: 'Moulded PVC Door', url: '/src/assets/images/raj-moulded-pvc-door.jpg' },
+      { label: 'Solid Panel Door', url: '/src/assets/images/raj-var-solid-panel.jpg' },
+      { label: 'PVC Moulded Doors', url: '/src/assets/images/raj-var-moulded-pvc.jpg' },
     ],
     'prelam-pvc-door': [
-      {
-        label: 'PVC Laminated Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727177911.jpg',
-      },
-      {
-        label: 'Prelam SPD Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1794912608.png',
-      },
+      { label: 'Prelam Solid Panel Door', url: '/src/assets/images/raj-prelam-pvc-door.jpg' },
+      { label: 'Brown Solid Panel Door', url: '/src/assets/images/raj-var-brown-panel.jpg' },
     ],
     'pvc-wall-paneling': [
-      {
-        label: 'Wall Paneling & Ceiling',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727178191.jpg',
-      },
-      {
-        label: 'PVC Charcoal Louvers',
-        url: 'https://bhardwaj-plastiwood.ai.studio/assets/pvc_charcoal_louvers_1798358824475-BbnZdX8e.jpg',
-      },
-      {
-        label: 'WPC Fluted Louvers',
-        url: 'https://bhardwaj-plastiwood.ai.studio/assets/wpc_fluted_louvers_1798358823238-CdOYCxbP.jpg',
-      },
+      { label: 'PVC False Ceiling (Honeycomb)', url: '/src/assets/images/raj-var-ceiling.jpg' },
+      { label: 'Textured PVC Sheet', url: '/src/assets/images/raj-pvc-sheet-board.jpg' },
+      { label: 'PVC Lamination Sheet', url: '/src/assets/images/raj-var-lamination-sheet.jpg' },
     ],
     'wpc-jali-grills': [
-      {
-        label: 'WPC Decorative Jali',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1794912914.jpg',
-      },
-      {
-        label: 'PVC Grill (6–12mm)',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726225619.jpg',
-      },
+      { label: 'WPC Jali / Decorative Grills', url: '/src/assets/images/raj-wpc-jali-grills.jpg' },
+      { label: 'PVC Wire Mesh Door', url: '/src/assets/images/raj-var-wire-mesh.jpg' },
       {
         label: 'Exterior WPC Louvers',
         url: 'https://bhardwaj-plastiwood.ai.studio/assets/exterior_wpc_louvers_1798358823219-BkQv6I5T.jpg',
       },
     ],
     'wpc-modular-kitchen': [
-      {
-        label: 'WPC Kitchen Cupboard',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725876906.jpg',
-      },
-      {
-        label: 'Plastiwood Kitchen (After)',
-        url: '/src/assets/images/kitchen-after-plastiwood.jpg',
-      },
-      {
-        label: 'Plywood Kitchen (Before)',
-        url: '/src/assets/images/kitchen-before-plywood.jpg',
-      },
+      { label: 'L-Shape Modular Kitchen', url: '/src/assets/images/raj-var-lshape-kitchen.jpg' },
+      { label: 'PVC Cupboard Wardrobe', url: '/src/assets/images/raj-var-cupboard.jpg' },
+      { label: 'Plastiwood Kitchen (After)', url: '/src/assets/images/kitchen-after-plastiwood.jpg' },
     ],
     'wpc-fluted-wall-louvers': [
+      { label: 'WPC/PVC Louvers', url: '/src/assets/images/raj-wpc-fluted-wall-louvers.jpg' },
       {
-        label: 'WPC Fluted Louvers',
+        label: 'WPC Fluted Louvers (Interior)',
         url: 'https://bhardwaj-plastiwood.ai.studio/assets/wpc_fluted_louvers_1798358823238-CdOYCxbP.jpg',
       },
       {
         label: 'PVC Charcoal Louvers',
         url: 'https://bhardwaj-plastiwood.ai.studio/assets/pvc_charcoal_louvers_1798358824475-BbnZdX8e.jpg',
-      },
-      {
-        label: 'Exterior WPC Louvers',
-        url: 'https://bhardwaj-plastiwood.ai.studio/assets/exterior_wpc_louvers_1798358823219-BkQv6I5T.jpg',
       },
     ],
     'pvc-charcoal-louvers': [
@@ -194,138 +127,58 @@ export const CATALOG_IMAGES = {
         label: 'PVC Charcoal Louvers',
         url: 'https://bhardwaj-plastiwood.ai.studio/assets/pvc_charcoal_louvers_1798358824475-BbnZdX8e.jpg',
       },
-      {
-        label: 'WPC Fluted Louvers',
-        url: 'https://bhardwaj-plastiwood.ai.studio/assets/wpc_fluted_louvers_1798358823238-CdOYCxbP.jpg',
-      },
-      {
-        label: 'Wall Paneling & Ceiling',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727178191.jpg',
-      },
+      { label: 'WPC/PVC Louvers', url: '/src/assets/images/raj-wpc-fluted-wall-louvers.jpg' },
+      { label: 'PVC False Ceiling (Honeycomb)', url: '/src/assets/images/raj-var-ceiling.jpg' },
     ],
     'exterior-wpc-louvers': [
       {
         label: 'Exterior WPC Louvers',
         url: 'https://bhardwaj-plastiwood.ai.studio/assets/exterior_wpc_louvers_1798358823219-BkQv6I5T.jpg',
       },
-      {
-        label: 'WPC Fluted Louvers',
-        url: 'https://bhardwaj-plastiwood.ai.studio/assets/wpc_fluted_louvers_1798358823238-CdOYCxbP.jpg',
-      },
-      {
-        label: 'WPC Decorative Jali',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1794912914.jpg',
-      },
+      { label: 'WPC/PVC Louvers', url: '/src/assets/images/raj-wpc-fluted-wall-louvers.jpg' },
+      { label: 'WPC Jali / Decorative Grills', url: '/src/assets/images/raj-wpc-jali-grills.jpg' },
     ],
     'upvc-casement-window': [
-      {
-        label: 'uPVC Casement Window',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726476953.jpg',
-      },
-      {
-        label: '3-Track Sliding Window',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726141723.jpg',
-      },
-      {
-        label: '2.5-Track Sliding Window',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726228939.jpg',
-      },
+      { label: 'Casement Window', url: '/src/assets/images/raj-upvc-casement-window.jpg' },
+      { label: '3-Track Sliding Window', url: '/src/assets/images/raj-var-3track.jpg' },
+      { label: '2-Track Sliding Window', url: '/src/assets/images/raj-upvc-sliding-window.jpg' },
     ],
     'upvc-casement-door': [
-      {
-        label: 'uPVC Casement Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050866.jpg',
-      },
-      {
-        label: 'uPVC Two-Track Sliding Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050028.jpg',
-      },
+      { label: 'uPVC Casement Door', url: '/src/assets/images/raj-upvc-casement-door.jpg' },
+      { label: 'uPVC Sliding Door', url: '/src/assets/images/raj-var-25track.jpg' },
     ],
     'upvc-sliding-door': [
-      {
-        label: 'uPVC Two-Track Sliding Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050028.jpg',
-      },
-      {
-        label: 'uPVC Casement Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726050866.jpg',
-      },
+      { label: 'uPVC Sliding Door', url: '/src/assets/images/raj-var-25track.jpg' },
+      { label: 'uPVC Casement Door', url: '/src/assets/images/raj-upvc-casement-door.jpg' },
     ],
     'upvc-profiles': [
-      {
-        label: 'uPVC Profile',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727178315.jpg',
-      },
-      {
-        label: 'Casement Window (Profile in Use)',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726476953.jpg',
-      },
+      { label: 'uPVC Profile', url: '/src/assets/images/raj-upvc-profiles.jpg' },
+      { label: 'Casement Window (Profile in Use)', url: '/src/assets/images/raj-upvc-casement-window.jpg' },
     ],
     'wpc-door-frame': [
-      {
-        label: 'WPC Door Frame (Chaukhat)',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726480879.jpg',
-      },
-      {
-        label: 'CNC Design WPC Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725960153.jpg',
-      },
+      { label: 'WPC Door Frame (Chaukhat)', url: '/src/assets/images/raj-wpc-door-frame.jpg' },
+      { label: 'Brown WPC Door Frame', url: '/src/assets/images/raj-var-frame-brown.jpg' },
+      { label: '75 x 50 WPC Frame', url: '/src/assets/images/raj-var-frame-75x50.jpg' },
     ],
     'cnc-design-wpc-door': [
-      {
-        label: 'CNC Design WPC Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725960153.jpg',
-      },
-      {
-        label: 'WPC Hot Press Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726133906.png',
-      },
-      {
-        label: 'Standard WPC Door',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726134932.png',
-      },
+      { label: 'CNC Design WPC Door', url: '/src/assets/images/raj-cnc-design-wpc-door.jpg' },
+      { label: 'Hot Press WPC Door', url: '/src/assets/images/raj-var-hotpress.jpg' },
+      { label: 'Modern WPC Door', url: '/src/assets/images/raj-var-modern-wpc.jpg' },
     ],
     'wpc-sheet-board': [
-      {
-        label: 'WPC Sheet / Board',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725971685.png',
-      },
-      {
-        label: 'PVC Sheet (5–35mm)',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725873322.png',
-      },
-      {
-        label: 'Wall Paneling & False Ceiling',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727178191.jpg',
-      },
+      { label: 'Laminated PVC Sheets', url: '/src/assets/images/raj-wpc-sheet-board.jpg' },
+      { label: 'PVC Lamination Sheet', url: '/src/assets/images/raj-var-lamination-sheet.jpg' },
+      { label: 'Colored PVC Sheet', url: '/src/assets/images/raj-var-colored-sheet.jpg' },
     ],
     'pvc-sheet-board': [
-      {
-        label: 'PVC Sheet (5–35mm)',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725873322.png',
-      },
-      {
-        label: 'WPC Sheet / Board',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725971685.png',
-      },
-      {
-        label: 'Wall Paneling & False Ceiling',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1727178191.jpg',
-      },
+      { label: 'Textured PVC Sheet', url: '/src/assets/images/raj-pvc-sheet-board.jpg' },
+      { label: 'Laminated PVC Sheets', url: '/src/assets/images/raj-wpc-sheet-board.jpg' },
+      { label: 'Colored PVC Sheet', url: '/src/assets/images/raj-var-colored-sheet.jpg' },
     ],
     'pvc-modular-kitchen': [
-      {
-        label: 'PVC Kitchen Cup Board',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1726053797.jpg',
-      },
-      {
-        label: 'WPC Kitchen Cupboard',
-        url: 'https://www.rajshriplastiwood.com/storage/app/public/product/product_1725876906.jpg',
-      },
-      {
-        label: 'Plastiwood Kitchen (After)',
-        url: '/src/assets/images/kitchen-after-plastiwood.jpg',
-      },
+      { label: 'PVC Modular Kitchen', url: '/src/assets/images/raj-pvc-modular-kitchen.jpg' },
+      { label: 'PVC Cup Board', url: '/src/assets/images/raj-var-cupboard.jpg' },
+      { label: 'L-Shape Modular Kitchen', url: '/src/assets/images/raj-var-lshape-kitchen.jpg' },
     ],
   },
 };
